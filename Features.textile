@@ -1,4 +1,4 @@
-These are the main features _parboiled_ offers, some of which clearly set it apart from other parser building tools like "ANTLR":http://www.antlr.org/, or "Rats!":http://cs.nyu.edu/rgrimm/xtc/rats.html:
+These are the main features _parboiled_ offers:
 
 # *Language definition directly in Java source*
 ** No external, custom format non-Java files
