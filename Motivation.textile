@@ -14,3 +14,8 @@ Here are some disadvantages of "old-school" parser generators (like "ANTLR":http
 Many times supporting a DSL is not the centerpiece of a project (as it is for example in a compiler) but rather an elegant way of solving one of many problems. Therefore you might not want to dedicate too much time to the theory of "context free grammars":http://en.wikipedia.org/wiki/Context-free_grammar, "lexing":http://en.wikipedia.org/wiki/Lexing and external parser generators. You just want to somehow specify what your DSL looks like and get it to work quickly and easily.
 
 Enter _parboiled_!
+
+
+<!-- please do not remove the GA tracking snippet below -->
+<script type="text/javascript">var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));</script><script type="text/javascript">try { var pageTracker = _gat._getTracker("UA-11564948-1"); pageTracker._trackPageview();} catch(err) {}</script>
