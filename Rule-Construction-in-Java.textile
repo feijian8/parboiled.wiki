@@ -40,12 +40,12 @@ Additionally to the primitive methods listed in the table above the following pr
 | "ANY":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#ANY | Matches any single character except "EOI":http://sirthias.github.com/parboiled/javadoc/org/parboiled/support/Characters.html#EOI |
 | "EMPTY":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#EMPTY | Explicitly matches nothing |
 | "EOI":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#EOI | Matches the special "EOI":http://sirthias.github.com/parboiled/javadoc/org/parboiled/support/Characters.html#EOI character |
-| "Ch(char)":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#Ch(char) | Explicitly creates a rule matching one single character |
-| "CharRange(char, char)":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#CharRange(char,%20char) | Matches a character from a given range |
-| "FirstOf(string)":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#CharSet(java.lang.String) | Matches any one of the given strings characters |
-| "IgnoreCase(char)":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#CharIgnoreCase(char) | Matching one single character case-independently |
-| "IgnoreCase(string)":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#StringIgnoreCase(java.lang.String) | Matching a given string case-independently |
-| "String(string)":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#String(java.lang.String) | Explicitly creates a rule matching a given string |
+| "Ch (char)":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#Ch(char) | Explicitly creates a rule matching one single character |
+| "CharRange (char, char)":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#CharRange(char,%20char) | Matches a character from a given range |
+| "FirstOf (string)":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#CharSet(java.lang.String) | Matches any one of the given strings characters |
+| "IgnoreCase (char)":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#CharIgnoreCase(char) | Matching one single character case-independently |
+| "IgnoreCase (string)":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#StringIgnoreCase(java.lang.String) | Matching a given string case-independently |
+| "String (string)":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#String(java.lang.String) | Explicitly creates a rule matching a given string |
 
 Your parser also inherits a number of helper methods from the "BaseActions":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseActions.html class. These are used primarily within [[Parser Action Expressions]].
 
