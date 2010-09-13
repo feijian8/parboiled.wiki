@@ -36,7 +36,6 @@ _parboiled_ is released under the "Apache License 2.0":http://en.wikipedia.org/w
 ** [[Markdown processor]]
 * [[Building parboiled]]
 * "Javadoc API documentation":http://sirthias.github.com/parboiled/api/
-* [[FAQ]]
 * "Change Log":http://github.com/sirthias/parboiled/blob/master/CHANGELOG
 
 p=. *For support / feedback / general discussion please visit the "_parboiled_ User Forum":http://parboiled.hostingdelivered.com !*
