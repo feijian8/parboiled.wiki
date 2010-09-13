@@ -1,0 +1,11 @@
+
+h3. The Parsing Process
+
+The 
+
+When a rule (a Matcher) is called during the parsing run it receives a "Context":http://sirthias.github.com/parboiled/api/org/parboiled/Context.html to help it keep track of the current input position, call sub rules, construct the parse tree node for the rule and so on. When a rule _a_ calls a sub rule _b_ to check for a possible match against the input at the current position rule _a_ calls the 
+
+This Context object creates new Context instances for every sub rule that is executed from the 
+
+ The first (top-level) rule receives the root Context, which then creates sub Contexts for every sub rule that is tried, which then create sub Contexts for their sub rules and so on.
+The resulting structure is a stack of Context objects with the first one (the root) belonging to the top-level rule and the last one always corresponding to the currently executing rule 
