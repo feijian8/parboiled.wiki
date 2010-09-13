@@ -50,7 +50,7 @@ h4. Documentation
 * "Scaladoc API documentation":http://sirthias.github.com/parboiled/scaladoc/
 * "Change Log":http://github.com/sirthias/parboiled/blob/master/CHANGELOG
 
-p=. *For support / feedback / general discussion please use the _parboiled_ User Mailing List / Forum at "users.parboiled.org":http://users.parboiled.org !*
+p. *For support, feedback and general discussion please use the _parboiled_ user mailing list & forum at "users.parboiled.org":http://users.parboiled.org !*
 
 
 <!-- please do not remove the GA tracking snippet below -->
