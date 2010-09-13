@@ -40,8 +40,8 @@ Additionally to the primitive methods listed in the table above the following pr
 | "ANY":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#ANY | Matches any single character except "EOI":http://sirthias.github.com/parboiled/javadoc/org/parboiled/support/Characters.html#EOI |
 | "EMPTY":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#EMPTY | Explicitly matches nothing |
 | "EOI":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#EOI | Matches the special "EOI":http://sirthias.github.com/parboiled/javadoc/org/parboiled/support/Characters.html#EOI character |
-| "Ch (char)":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#Ch(char) | Explicitly creates a rule matching one single character |
-| "CharRange (char, char)":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#CharRange(char,%20char) | Matches a character from a given range |
+| "Ch":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#Ch(char) (char) | Explicitly creates a rule matching one single character |
+| "CharRange":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#CharRange(char,%20char) (char, char) | Matches a character from a given range |
 | "FirstOf":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#CharSet(java.lang.String) (string) | Matches any one of the given strings characters |
 | "IgnoreCase":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#CharIgnoreCase(char) (char) | Matching one single character case-independently |
 | "IgnoreCase":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#StringIgnoreCase(java.lang.String) (string) | Matching a given string case-independently |
