@@ -1,5 +1,13 @@
 _parboiled_ provides a recursive descent "PEG":http://en.wikipedia.org/wiki/Parsing_expression_grammar parser implementation that operates on "PEG":http://en.wikipedia.org/wiki/Parsing_expression_grammar grammar rules you specify. Your grammar specification can include calls to parser actions which perform arbitrary logic at any given point during the parsing process, for example in order to augment input recognition with custom conditions or to construct an "Abstract Syntax Tree":http://en.wikipedia.org/wiki/Abstract_syntax_tree (AST).
 
-Grammar rules are specified by deriving a custom class from "BaseParser":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html, the required base class of all _parboiled_ parsers, and defining no-argument methods returning a "Rule":http://sirthias.github.com/parboiled/api/org/parboiled/Rule.html instance. Your methods construct a Rule instance from other rules, terminals and the predefined primitives (see [[Parser Rules]]).
+h4. Rules
+
+Grammar rules are specified by deriving a custom class from "BaseParser":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html, the required base class of all _parboiled_ parsers, and defining no-argument methods returning Rule":http://sirthias.github.com/parboiled/api/org/parboiled/Rule.html instances. Your methods construct a Rule instance from other rules, terminals, predefined primitives and actions (see [[Parser Rules]]).
+
+h4. Actions
 
 The main "BaseParser constructor":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#BaseParser(A) takes one argument, which is usually an instance of your custom class defining parser actions. There is no restriction on your parser action class except for it implementing the "Actions interface":http://sirthias.github.com/parboiled/api/org/parboiled/Actions.html.
+
+h4. The Parse Tree
+
+Given an arbitrary input string _parboiled_ runs "executes" your rule definition and constructs a _parse tree_, whose nodes correspond to the recognized rules. Each parse tree node contains the name of the rule it was constructed from, the matched input text (position) as well as an arbitrary payload object that your parse actions might have supplied. Many times these payload objects are used to hold Abstract Syntax Tree nodes.
