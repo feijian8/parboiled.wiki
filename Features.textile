@@ -14,9 +14,9 @@ These are the main features _parboiled_ offers:
 ** No external parser generator tools to manage
 ** No special steps complicating your build process
 ** No "untouchable", generated source files in your project structure
-** Open and flexible architecture to integrate easily into existing class structures
-# *Enforces cleanliness and maintainability*
-** Strict separation of parser rules and parser actions
+** Open and flexible architecture to integrate easily into existing structures
+# *Promotes cleanliness and maintainability*
+** Separation of parser rules and parser actions
 ** No java code in non-java files
 ** Fully type safe
 ** Optional, clean and simple [[White Space Gobbling]]
