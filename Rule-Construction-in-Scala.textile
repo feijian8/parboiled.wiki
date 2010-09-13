@@ -1,7 +1,7 @@
 A "PEG":http://en.wikipedia.org/wiki/Parsing_expression_grammar consists of an arbitrary number of *rules* (also called _expressions_ or _productions_) that are compositions of other rules, _terminals_ (essentially characters or strings) and the seven primitive rules in the following table (where _a_ and _b_ denote other parsing rules).
 
 |_<. Name |_<. Common Notation |_<. _parboiled_ Primitive |
-| Sequence | _a_ _b_ | a "~": b |
+| Sequence | _a_ _b_ | a ~ b |
 | Ordered Choice | _a_ / _b_ | a &#124; b |
 | Zero-or-more | _a_ * | zeroOrMore(a) |
 | One-or-more | _a_ + | oneOrMore(a) |
