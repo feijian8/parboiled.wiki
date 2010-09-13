@@ -7,7 +7,80 @@ One good way of optimization performance is to think about how _parboileds_ recu
 
 h4. Left-Factoring
 
+Consider the following rule:
+
+bc. public Rule SomeRule() {
+    return FirstOf(
+        Sequence(A(), X()),
+        Sequence(A(), B(), Y()),
+        Sequence(A(), B(), Z())
+    );
+}
+
+Even though this rule construct is perfectly legal it is not the most efficient for a recursive descent parser that does not perform match memoization (which _parboiled_ not yet supports).
+It order to successfully match the third alternative of the FirstOf rule in this example _parboiled_ will have to match the rule A three times and the rule B twice, since the first alternative will only fail after A has already been successfully matched and parboiled will have to backtrack to the input position before the A in order to try the second alternative (which in turn will only fail after A and B have been successfully matched).
+Rewriting the rule to this construct:
+
+bc. public Rule SomeRule() {
+    return Sequence(
+        A(),
+        FirstOf(
+            X(),
+            Sequence(
+                B(),
+                FirstOf(
+                    Y(),
+                    Z()
+                )
+            )
+        )
+    );
+}
+
+can speed up parsing performance considerably, especially if the third alternative is very common in the input and the rules A and B are rather complex. Of course, complete left-factoring in the way of this example is not always possible or convenient since it does require changing the rule structure in a way that might not conform to the semantic logic of the grammar or complicate action design.
+However, it is helpful to keep left-factoring in mind when designing a grammar, especially for the "costly" rules higher-up in your rule tree .
+
 h4. Reordering of FirstOf-Alternatives
+
+When optimizing a grammar for parsing performance it is also helpful to look at the statistical properties of the expected parsing input, especially with regard to the probability of occurrence of certain FirstOf alternatives.
+Consider this simple example:
+
+bc. public Rule SomeRule() {
+    return FirstOf(
+        A(),
+        B(),
+        C()
+    );
+}
+
+If you already know that alternative C is much more likely to match than alternatives A and B in most inputs you expect your parser to see you might want to reorder the alternatives to this:
+
+
+bc. public Rule SomeRule() {
+    return FirstOf(
+        C(),
+        A(),
+        B()
+    );
+}
+
+This way _parboiled_ will always try alternative C first and spend less time with trying and failing with the other two alternatives.
+However, this optimization is only safe when the alternatives being reordered are completely independent. If, for example, A, B, and C are defined to match a 4, 2 or 1 digit number as follows
+
+bc.. public Rule A() {
+    return Sequence(Digit(), Digit(), Digit(), Digit());
+}
+
+public Rule B() {
+    return Sequence(Digit(), Digit());
+}
+
+public Rule C() {
+    return Digit();
+}
+
+p. you cannot simply move C first. If you did C would always match and A and B would never match, since C is a prefix of A and B. 
+
 
 h3. Optimizing grammar execution
 
