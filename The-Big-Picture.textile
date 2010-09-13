@@ -21,7 +21,7 @@ When you perform a parsing run with _parboiled_ you can choose from these 4 pred
 * "BasicParseRunner":http://sirthias.github.com/parboiled/api/org/parboiled/BasicParseRunner.html, the fastest and most basic ParseRunner, performs no error handling
 * "RecordingParseRunner":http://sirthias.github.com/parboiled/api/org/parboiled/RecordingParseRunner.html, records the input location of the first parse error
 * "ReportingParseRunner":http://sirthias.github.com/parboiled/api/org/parboiled/ReportingParseRunner.html, creates a proper "InvalidInputError":http://sirthias.github.com/parboiled/api/org/parboiled/errors/InvalidInputError.html object for the first parse error in the input
-* "RecoveringParseRunner":http://sirthias.github.com/parboiled/api/org/parboiled/RecoveringParseRunner.html, the most complex ParseRunner, reports all parse errors in the input and tries to intelligently recover from them (see [[Parse Error Recovery]])
+* "RecoveringParseRunner":http://sirthias.github.com/parboiled/api/org/parboiled/RecoveringParseRunner.html, the most complex ParseRunner, reports all parse errors in the input and tries to intelligently recover from them (see [[Parse Error Handling]])
 
 
 <!-- please do not remove the GA tracking snippet below -->
