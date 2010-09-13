@@ -9,6 +9,7 @@ _parboiled_ is a pure Java library that provides a lightweight and easy-to-use, 
 ** [[Installation]]
 ** [[Big Picture]]
 ** [[Parser Rules]]
+** [[Parser Tree Creation]]
 ** [[Parser Actions]]
 * Advanced Topics
 ** [[Parsing Process]]
