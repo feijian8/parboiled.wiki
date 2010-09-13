@@ -1,3 +1,26 @@
 <span style="color:lightsteelblue;font-size:72px;font-weight:bold">parboiled</span>
 
-*parboiled* is a Java 5+ library that provides a lightweight and easy-to-use, yet powerful and elegant PEG parsing facility. "Parsing expression grammars":http://en.wikipedia.org/wiki/Parsing_expression_grammar (PEGs) are an alternative to "context free grammars":http://en.wikipedia.org/wiki/Context-free_grammar (CFGs) for formally specifying syntax, they make a good replacement for regular expressions and generally have quite a few advantages over the "traditional" way of building parsers via CFGs.
+*parboiled* is a pure Java library that provides a lightweight and easy-to-use, yet powerful and elegant PEG parsing facility. "Parsing expression grammars":http://en.wikipedia.org/wiki/Parsing_expression_grammar (PEGs) are an alternative to "context free grammars":http://en.wikipedia.org/wiki/Context-free_grammar (CFGs) for formally specifying syntax, they make a good replacement for regular expressions and generally have quite a few advantages over the "traditional" way of building parsers via CFGs.
+
+h2. Motivation
+
+*parboiled* was born out of frustration over existing parser building tools for Java. The huge increase in popularity dynamic languages (like Ruby or Groovy) have seen in recent years stems to a good part from the ease with which they lend themselves to advanced parsing and modelling of ("Domain Specific Languages":http://en.wikipedia.org/wiki/Domain_Specific_Language (DSLs).
+For many projects a small DSL makes an elegant user interface, providing rich expressiveness and flexibility without the need for a complex GUI. Even though DSLs are far from the only use case for "parsers":http://en.wikipedia.org/wiki/Parsers they are one area, where traditional parsing support tools for languages like Java don't really shine. They are simply too heavy, too hard to use and too complex to integrate. Many times supporting a DSL is not the centerpiece of a project (as it is for example in a compiler) but rather an elegant way of solving one of many problems. Therefore you might not want to dedicate too much time to the theory of "context free grammars":http://en.wikipedia.org/wiki/Context-free_grammar, "lexing":http://en.wikipedia.org/wiki/Lexing and external parser generators. You just want to somehow specify what your DSL looks like and get it to work.
+
+Enter *parboiled*!
+
+h3. Features
+
+*parboiled* offers many features other parser building tools like "ANTLR":http://www.antlr.org/, or "Rats!":http://cs.nyu.edu/rgrimm/xtc/rats.html do not:
+
+# Language definition directly in Java source
+** No external, custom format non-Java files
+** No proprietary syntax to learn
+** Full IDE support (syntax highlighting, code navigation, refactoring, etc.)
+# Very easy integration
+** One library, two JARs
+** No external parser generator tools to manage
+** No special steps complicating your build process
+** No "untouchable", generated source files in your project structure
+# Light-weight
+** 
