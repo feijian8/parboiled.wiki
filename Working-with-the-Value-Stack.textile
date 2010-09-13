@@ -33,12 +33,11 @@ bc. Rule R() {
     return FirstOf(A(), B(), C());
 }
 
-If sub rule A adds one value object to the stack sub rule B and C should too. If, for example, a match of rule B resulted in two more value objects on the stack any rule calling R would not be sure, whether the stack now has one or two additional objects, a clear violation of the "stable behavior" principle!
+If sub rule A adds one value object to the stack sub rules B and C should too. If, for example, a match of rule B resulted in two more value objects on the stack any rule calling R would not be sure, whether the stack now has one or two additional objects, a clear violation of the "stable behavior" principle!
 
 h4. Optional rules
 
-The sub rules of optional rules generally should not add or remove objects from the stack. Since an Optional rule matches always, even when its sub rule doesn't any change to the number of objects on the value stack would violate the "stable behavior" principle.
-
+The sub rules of optional rules generally should not add or remove objects from the stack. Since an Optional rule matches always, even when its sub rule doesn't, any change to the number of objects on the value stack would violate the "stable behavior" principle.
 However, Optional rules can very well transform the contents of the stack without resulting in unstable behavior!
 Consider the following example in a hypothetical BaseParser<Integer> derived parser:
 
@@ -57,7 +56,7 @@ The end result of rule R is stable since it always adds one Integer to the stack
 
 h4. ZeroOrMore and OneOrMore rules
 
-Similar to Optional rules ZeroOrMore and OneOrMore rules are only stable with regard to their value stack behavior if their sub rules do not add or remove value stack elements. And as with Optional rules this does not mean that they are not allowed to alter existing stack values. The example in the discussion of the Optional rules above would just as well work when the Optional rule is replaced with either a ZeroOrMore or a OneOrMore rule.
+Similar to Optional rules ZeroOrMore and OneOrMore rules are only stable with regard to their value stack behavior if their sub rules do not add or remove value stack elements. And as with Optional rules this does not mean that they are not allowed to alter existing stack values. The example in the discussion of the Optional rules above would work just as well when the Optional rule is replaced with either a ZeroOrMore or a OneOrMore rule.
 
 
 <!-- please do not remove the GA tracking snippet below -->
