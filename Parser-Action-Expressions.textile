@@ -18,6 +18,8 @@ bc.. class MyParser extends BaseParser<Object> {
     }
 }
 
+If you follow this approach your action classes can also implement the "ContextAware":http://sirthias.github.com/parboiled/javadoc/org/parboiled/ContextAware.html and/or the "SkippableAction":http://sirthias.github.com/parboiled/javadoc/org/parboiled/SkippableAction.html to receive the access to the current parser state or tell the parsing engine to skip the action when run inside syntactic predicates (respectively).
+
 h3. Anonymous inner classes implementing the Action interface
 
 Many times your parser actions will only consist of a few lines of code, e.g. reading or writing [[Action Variables]], operating on the value stack or calling some action method. Defining separate classes for all of these little pieces of code would likely introduce a lot of overhead and clutter up your project space. You could therefore use anonymous inner classes to move the action code right into the rule definition:
