@@ -1,6 +1,6 @@
 h3. Parser
 
-The parser classes created by _parboiled_ are not threadsafe. This means you have to create a separate parser instance for each thread you would like to run your parser from. However, once _parboiled_ has extended your parser class during the initial call to "Parboiled.createParser":http://sirthias.github.com/parboiled/api/org/parboiled/Parboiled.html#createParser(java.lang.Class,%20java.lang.Object...) all further parser object instantiations are fast.
+The parser classes created by _parboiled_ are not threadsafe. This means you have to create a separate parser instance for each thread you would like to run your parser from. However, once _parboiled_ has extended your parser class during the initial call to "Parboiled.createParser":http://sirthias.github.com/parboiled/api/org/parboiled/Parboiled.html#createParser(java.lang.Class,%20java.lang.Object...) all further parser object instantiations are fast. If your application needs to regularly create a lot of parser instances you should also consider using the "BaseParser.newInstance()":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#newInstance() call for creating your parsers. Since this call does not use reflection for object creation it is significantly faster than "Parboiled.createParser":http://sirthias.github.com/parboiled/api/org/parboiled/Parboiled.html#createParser(java.lang.Class,%20java.lang.Object...).
 Also, you should not share the rule instances created by a parser instance between several concurrently running threads.
 
 h3. ParseRunners
