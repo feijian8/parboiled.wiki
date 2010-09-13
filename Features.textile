@@ -9,7 +9,7 @@ These are the main features _parboiled_ offers:
 ** State-of-the-art parse error recovery
 ** Meaningful parse error messages
 # *Very easy integration*
-** One library, one JAR (plus dependency on "cglib":http://cglib.sourceforge.net/)
+** One library, one JAR, no dependencies
 ** No external parser generator tools to manage
 ** No special steps complicating your build process
 ** No "untouchable", generated source files in your project structure
@@ -22,7 +22,7 @@ These are the main features _parboiled_ offers:
 # *Light-weight, easy-to-use*
 ** Just one parsing phase (no lexer code required)
 ** Small, simple API
-** Library is ca. 100 Kb (plus dependency on "cglib":http://cglib.sourceforge.net/)
+** Library is ca. 190 Kb with no further dependencies
 
 _parboiled_ was designed less for speed than for ease-of-use and manageability. Currently it does not support packrat parsing and "memoization":http://en.wikipedia.org/wiki/Memoization and therefore might exhibit exponential timing behavior in the (academic) worst case. However, as Roman R. Redziejowski has shown in a "paper from Feb. 2007":http://home.swipnet.se/redz/roman/papers/Parsing.pdf packrat parsing with its huge memory cost is often times overkill for practical languages, as most of these exhibit very little backtracking behavior in reality.
 
