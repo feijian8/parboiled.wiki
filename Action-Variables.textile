@@ -42,16 +42,5 @@ Rule B(Var<Integer> i) {
 }
 
 p. When rule method A passes a Var defined in its scope to another rule method B as a parameter and an action in rule method B writes to this Var all actions in rule method A running after B will "see" this newly written value. In the preceding example the action running last in rule A will receive the argument 26 and not 42 as would be the case with local Integer variable. 
-If this is not intended this behavior can be prevented by inserting "enterFrame":http://sirthias.github.com/parboiled/api/org/parboiled/support/Var.html#enterFrame() and "exitFrame":http://sirthias.github.com/parboiled/api/org/parboiled/support/Var.html#exitFrame() calls before and after the call to rule method B respectively (which is essentially what _parboiled_ does automatically for each new invocation of rule A in order to properly deal with rule recursions):
-
-bc. Rule A() {
-    Var<Integer> i = new Var<Integer>();
-    return Sequence(
-        ...,
-        i.set(42) && i.enterFrame(),
-        B(i),
-        i.exitFrame() && action(i.get())
-    );
-}
 
 In general these action variables allow for easy and readable rule and action code and offer a good way for keeping and working with temporary state independently of the parse tree node structures.
