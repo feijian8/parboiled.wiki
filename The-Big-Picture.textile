@@ -2,9 +2,9 @@ _parboiled_ provides a recursive descent "PEG":http://en.wikipedia.org/wiki/Pars
 
 h3. Rules
 
-Grammar rules are specified by deriving a custom class from "BaseParser":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html, the required base class of all _parboiled_ parsers, and defining no-argument methods returning "Rule":http://sirthias.github.com/parboiled/api/org/parboiled/Rule.html instances. Your methods construct a rule instance from other rules, terminals, predefined primitives and actions (see [[Parser Rules]]).
+Grammar rules are specified by deriving a custom class from "BaseParser":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html, the required base class of all _parboiled_ parsers, and defining no-argument methods returning "Rule":http://sirthias.github.com/parboiled/api/org/parboiled/Rule.html instances. Your methods construct a rule instance from other rules, terminals, predefined primitives and action expressions (see [[Parser Rules]]).
 
-h3. Actions
+h3. Action Expressions
 
 _parboiled_ allows you to use arbitrary boolean expressions in your rule definitions. These "action expressions" will be evaluated whenever _parboiled_ "comes across" them during a parsing run. They can check custom conditions, invoke action methods, ... basically any logic you want to be run during a parse. Since they are regular Java expressions they retain full type safety and IDE effectiveness.
 Your action code has access to the current state of the parsing process (e.g. the parse tree nodes that have already been constructed) through the current "Context":http://sirthias.github.com/parboiled/api/org/parboiled/Context.html. Action expressions can actively influence the matching process by evaluating to either true or false, which results in the current parsing rule to either continue parsing or fail immediately.
