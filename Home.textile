@@ -28,7 +28,7 @@ _parboiled_ is a pure Java library that provides a lightweight and easy-to-use, 
 * [[FAQ]]
 * "Change Log":http://github.com/sirthias/parboiled/blob/master/CHANGELOG
 
-p=. *For support / feedback / general discussion of any kind please visit the "_parboiled_ User Forum":http://parboiled.hostingdelivered.com !*
+p=. *For support / feedback / general discussion please visit the new "_parboiled_ User Forum":http://parboiled.hostingdelivered.com !*
 
 <!-- please do not remove the GA tracking snippet below -->
 <script type="text/javascript">var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
