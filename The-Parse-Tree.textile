@@ -1,6 +1,25 @@
 In order to be able to use _parboiled_ effectively you will need to understand the way _parboiled_ builds parse trees.
-A parse tree is the main structure that 
+The parse tree is the main structure your parser actions will work on, selecting nodes, extracting matched input text, attaching payload objects and the like.
+The parse tree created by _parboiled_ consists of immutable object instances satisfying the "Node":http://sirthias.github.com/parboiled/api/org/parboiled/Node.html interface. Apart from basic tree node functionality (parent, children) this interface defines a node name (the label), start/end locations for matched input text and a custom value object (an optional payload). There are a few utility classes defining static convenience methods for efficiently working with parse trees (and trees/graphs in general), namely "ParseTreeUtils":http://sirthias.github.com/parboiled/api/org/parboiled/support/ParseTreeUtils.html, "TreeUtils":http://sirthias.github.com/parboiled/api/org/parboiled/trees/TreeUtils.html and "GraphUtils":http://sirthias.github.com/parboiled/api/org/parboiled/trees/GraphUtils.html.
 
+One important thing to keep in mind is that parse tree nodes are *immutable*, i.e. once they have been constructed there is no way to change anything about them. In particular this means that their sub node structure and their value object reference cannot be altered. (Even though, should their value object be mutable, it might still accept changes.)
+One consequence is that the whole parse tree must be built bottom up, starting with the leaf nodes.
+In general, each rule that successfully matches creates a parse tree node that has the nodes created by the successfully matched sub rules as children. A rule that did not match creates no parse tree node. In that regard the parse tree can be thought of as "the record of matched rules". 
 
-Given an arbitrary input string parboiled “executes” your rule definition and constructs a parse tree, whose nodes correspond to the recognized rules. Each parse tree Node contains the name of the rule it was constructed from, the matched input text (position) as well as an arbitrary payload object that your parse actions might have supplied. Often times these payload objects are used to hold AST nodes.
-Should the input be invalid (i.e. illegal according to the language defined by your grammar) parboiled will try to recover by removing/inserting characters or resynchronizing. Illegal characters will be marked as illegal in the parse tree. parboiled will never stop parsing prematurely, the generated parse tree always covers the complete input given. (see Parse Error Recovery?)
+h4. Actions and the Parse Tree
+
+Any action call happens in the context of a rule. When an action is called the rule "calling it" has not yet completed its matching process. This is why an action can still prevent a rule from matching by returning "ActionResult.CANCEL_MATCH":http://sirthias.github.com/parboiled/api/org/parboiled/ActionResult.html#CANCEL_MATCH. However, since at the time of the action call, it is still unclear whether the rule calling the action will actually succeed (and create a parse tree node) or fail (and not create a parse tree node) the parse tree node for the rule will not yet be available to the action. The action only has access to the future sub nodes of the current rule, specifically the ones that correspond to sub rules that have already completed at the time of the action call.
+
+Consider this rule definition for example:
+
+bc. public Rule a() {
+    return sequence(
+        b(),
+        c(),
+        actions.doSomething(),
+        d()
+    );
+}
+
+At the time the action _doSomething_ is called the parse tree nodes for sub rule _b_ and _c_ will be available, along with their complete sub trees. Obviously, since sub rule _d_ has not yet run there is no node or sub tree available for it. The node for the current rule _a_ has not yet been built either. It will only be built once the action and the following sub rule _d_ have completed successfully.
+Rule _a_ can be though of as being "open" at the time the action is called. The "Context":http://sirthias.github.com/parboiled/api/org/parboiled/Context.html available to the action through its "setContext":http://sirthias.github.com/parboiled/api/org/parboiled/Actions.html#setContext(org.parboiled.Context) method serves (among other things) as a "builder":http://en.wikipedia.org/wiki/Builder_pattern for the node to be created for rule _a_ in the event of a successful match. Most importantly the action can call "Context.setNodeValue":http://sirthias.github.com/parboiled/api/org/parboiled/Context.html#setNodeValue(V) to specify the value object that should be set on the future node for rule _a_.
