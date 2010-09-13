@@ -19,6 +19,7 @@ _parboiled_ is a pure Java library that provides a lightweight and easy-to-use, 
 ** [[The Parsing Process]]
 ** [[AST Construction]]
 ** [[Parse Error Recovery]]
+** [[White Space Gobbling]]
 ** [[@Cached, @Leaf, @Label and @KeepAsIs]]
 * [[Examples]]
 ** [[ABC Grammar]]
