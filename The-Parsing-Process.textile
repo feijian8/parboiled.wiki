@@ -8,14 +8,14 @@ Consider this rule from the "CalculatorParser3":http://github.com/sirthias/parbo
 
 bc. public Rule Term() {
     return Sequence(
-            Factor(), set(),
-            ZeroOrMore(
-                    Sequence(
-                            CharSet("*/").label("Op"),
-                            Factor(),
-                            UP2(set(createAst(DOWN2(character("Op")), value(), lastValue())))
-                    )
-            )
+        Factor(), set(),
+        ZeroOrMore(
+            Sequence(
+                CharSet("*/").label("Op"),
+                Factor(),
+                UP2(set(createAst(DOWN2(character("Op")), value(), lastValue())))
+             )
+        )
     );
 }
 
