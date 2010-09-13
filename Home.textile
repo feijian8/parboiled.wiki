@@ -5,8 +5,9 @@ _parboiled_ is a pure Java library that provides a lightweight and easy-to-use, 
 * [[Motivation]]
 * [[Features]]
 * [[Simple Example]]
-* Getting Started
+* Manual
 ** [[Installation]]
+** [[Big Picture]]
 ** [[Parser Rules]]
 ** [[Parser Actions]]
 * Advanced Use
@@ -18,3 +19,4 @@ _parboiled_ is a pure Java library that provides a lightweight and easy-to-use, 
 ** [[Calculator2]]
 ** [[Calculator3]]
 ** [[ABC Grammar]]
+* [[Building parboiled]]
