@@ -1,1 +1,1 @@
-hgjghf
+AST construction already depends heavily on the exact project needs which is why _parboiled_ takes a very open and flexible approach to supporting it. There are for example absolutely no restrictions on the type of your AST nodes. _parboiled_ does provide a number of immutable and mutable base classes you might choose to use, however, there is nothing that forces you to do so.
