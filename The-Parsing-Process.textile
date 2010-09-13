@@ -1,11 +1,6 @@
+When you call the "parse":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#parse(org.parboiled.Rule,%20java.lang.String) method of your parser object one of the first things that happens is the construction of the root "Context":http://sirthias.github.com/parboiled/api/org/parboiled/Context.html.
+A Context object is the "partner" object of any rule that is run against the input text. It provides support functionality to the rule such as keeping track of the input positions, calling sub rules, constructing parse tree nodes and so on. It is also available to any custom parser actions that run in the context of the rule.
+An important thing to understand is that each rule has _its own_ Context instance to work with. When a rule _a_ calls a sub rule _b_ it does so through its Context, which first creates a new sub Context for _b_ and then executes _b_ "within" this new sub Context.
+Since _parboiled_ implements a recursive descent parser at any point during the parsing process there is a stack of rules "open", i.e. currently executing. The parsing process will finish when the top-level (root) rule has finished parsing. This parsing stack not only exists in the form of the actual Java method call stack (which is hard to directly work with) but also as an actual, double linked list (implementing a stack) of Context objects. The first Context in the stack is the root Context which corresponds to the top-level rule. The following sub Context then correspond to each rule in the parsing stack that is currently executing. When the _parboiled_ documentation uses the concept of a "context scope" it denotes the scope of one particular Context in the Context / rule stack.
 
-h3. The Parsing Process
-
-The 
-
-When a rule (a Matcher) is called during the parsing run it receives a "Context":http://sirthias.github.com/parboiled/api/org/parboiled/Context.html to help it keep track of the current input position, call sub rules, construct the parse tree node for the rule and so on. When a rule _a_ calls a sub rule _b_ to check for a possible match against the input at the current position rule _a_ calls the 
-
-This Context object creates new Context instances for every sub rule that is executed from the 
-
- The first (top-level) rule receives the root Context, which then creates sub Contexts for every sub rule that is tried, which then create sub Contexts for their sub rules and so on.
-The resulting structure is a stack of Context objects with the first one (the root) belonging to the top-level rule and the last one always corresponding to the currently executing rule 
+Among other things the Context stack is very useful for parser actions, that need to access parse tree node outside of their own sub tree or work with "Node":http://sirthias.github.com/parboiled/api/org/parboiled/Node.html values from their parent rules. 
