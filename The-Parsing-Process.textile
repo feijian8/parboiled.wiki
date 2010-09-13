@@ -7,20 +7,20 @@ Among other things the Context stack is very useful for parser actions, that nee
 Consider this rule from the [[Calculator3]] example (formatted for better readability):
 
 bc. public Rule term() {
-    return sequence(
-        factor(), SET(),
-        zeroOrMore(
-            enforcedSequence(
-                firstOf('*', '/'),
-                factor(),
-                UP(UP(SET(actions.createAst(
-                    DOWN(DOWN(CHAR("firstOf"))),
-                    VALUE(),
-                    LAST_VALUE()
-                ))))
-            )
-        )
-    );
+        return sequence(
+                factor(), SET(),
+                zeroOrMore(
+                        enforcedSequence(
+                                firstOf('*', '/'),
+                                factor(),
+                                UP(UP(SET(actions.createAst(
+                                        DOWN(DOWN(CHAR("firstOf"))),
+                                        VALUE(),
+                                        LAST_VALUE()
+                                ))))
+                        )
+                )
+        );
 }
 
 The _term_ rule is a _sequence_ of sub rules. Let's go through them one by one.
