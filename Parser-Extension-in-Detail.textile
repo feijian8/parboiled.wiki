@@ -7,6 +7,7 @@ The automatically created parser subclass contains method overrides for all meth
 These rule methods extensions require a complete rewrite of the method body and therefore do not call their super method:
 * Action expression wrapping (see [[Action Expressions]])
 * Capture generation
+* Action variable initialization
 
 These rule method extensions can be applied without a method rewrite and call the super method if the method does not also require a transformation listed above:
 * "@Label":http://sirthias.github.com/parboiled/api/org/parboiled/annotations/Label.html
