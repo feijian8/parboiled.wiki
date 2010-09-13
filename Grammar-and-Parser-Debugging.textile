@@ -1,4 +1,4 @@
-Debugging a _parboiled_ parser is not very hard since for most things you can directly rely on the debugging capabilities of your Java IDE. The first thing you should do if you are not sure why your parser matches a certain input in a certain way is to switch on parse tree building (see [[The Parse Tree]]) and print the parse tree with "printNodeTree":http://sirthias.github.com/parboiled/javadoc/org/parboiled/support/ParseTreeUtils.html#printNodeTree(org.parboiled.support.ParsingResult). If your tree is too verbose to be easily readable you can switch off uninteresting branches with "@SuppressNode":http://sirthias.github.com/parboiled/javadoc/org/parboiled/annotations/SuppressNode.html and/or "@SuppressSubnodes":http://sirthias.github.com/parboiled/javadoc/org/parboiled/annotations/SuppressSubnodes.html annotations (or the respective RuleOption case object in your Scala parser).
+Debugging a _parboiled_ parser is not very hard since for most things you can directly rely on the debugging capabilities of your Java IDE. The first thing you should do, if you are not sure why your parser matches a certain input in a certain way, is to switch on parse tree building (see [[The Parse Tree]]) and print the parse tree with "printNodeTree":http://sirthias.github.com/parboiled/javadoc/org/parboiled/support/ParseTreeUtils.html#printNodeTree(org.parboiled.support.ParsingResult). If your tree is too verbose to be easily readable you can switch off uninteresting branches with "@SuppressNode":http://sirthias.github.com/parboiled/javadoc/org/parboiled/annotations/SuppressNode.html and/or "@SuppressSubnodes":http://sirthias.github.com/parboiled/javadoc/org/parboiled/annotations/SuppressSubnodes.html annotations (or the respective RuleOption case object in your Scala parser).
 Additionally or alternatively you can use the "printNodeTree overload taking a Filter":http://sirthias.github.com/parboiled/javadoc/org/parboiled/support/ParseTreeUtils.html#printNodeTree(org.parboiled.support.ParsingResult,%20org.parboiled.trees.Filter) to only print selected node levels.
 
 If looking at the parse tree does not help you can also trace the parsing process by inserting debugging breakpoints at the right points in your grammar and trace the matching process manually. _parboiled_ tries to let you leverage your IDE as much as possible, so the best way to debug your _parboiled_ parser is probably to use the integrated debugger of your IDE. However, since parser rule methods often times consist of only one large return statement simply setting a breakpoint at this statement is usually not very helpful. Also, your rule method is executed during rule construction and not during rule execution, so even you could somehow set a breakpoint "somewhere inside" the rule expression it would not be hit during the running phase of your parser.
@@ -11,7 +11,7 @@ bc. Rule SomeRule() {
     Var<Integer> i = new Var<Integer>();
     return Sequence(
         OneOrMore(Digit()),
-        i.set(Integer.parseInt(prevText())),
+        i.set(Integer.parseInt(match())),
         SomeOtherRule(i)
     );
 }
@@ -23,7 +23,7 @@ bc.. Rule SomeRule() {
     debug();
     return Sequence(
         OneOrMore(Digit()),
-        i.set(Integer.parseInt(prevText())),
+        i.set(Integer.parseInt(match())),
         SomeOtherRule(i)
     );
 }
@@ -39,7 +39,7 @@ bc.. Rule SomeRule() {
     return Sequence(
         OneOrMore(Digit()),
         debug(prevText()),
-        i.set(Integer.parseInt(prevText())),
+        i.set(Integer.parseInt(match())),
         debug(i),
         SomeOtherRule(i)
     );
