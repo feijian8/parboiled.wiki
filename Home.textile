@@ -6,6 +6,7 @@ _parboiled_ is a pure Java library that provides a lightweight and easy-to-use, 
 * [[Motivation]]
 * [[Features]]
 * [[Simple Example]]
+* [[RegEx vs. parboiled vs. Parser Generators]]
 * Manual
 ** [[Installation]]
 ** [[The Big Picture]]
