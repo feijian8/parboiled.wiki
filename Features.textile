@@ -1,30 +1,27 @@
 These are the main features _parboiled_ offers:
 
-# *Language definition directly in Java source*
-** No external, custom format non-Java files
+# *Grammar definition directly in Java or Scala source*
+** No external, custom format non-Java/non-Scala files
 ** No proprietary syntax to learn
 ** No break in IDE support (syntax highlighting, code navigation, refactoring, etc.)
 # *Real-world ready*
 ** Full expressive power of "Parsing Expression Grammars":http://en.wikipedia.org/wiki/Parsing_expression_grammar
 ** Support for powerful and flexible [[Action Expressions]]
 ** Excellent parse error reporting and recovery
+** Good performance
 # *Very easy integration*
 ** One library, one JAR, no dependencies
 ** No external parser generator tools to manage
 ** No special steps complicating your build process
 ** No "untouchable", generated source files in your project structure
 ** Open and flexible architecture to integrate easily into existing structures
-# *Promotes cleanliness and maintainability*
-** Promotes separation of parser rules and parser actions
-** No java code in non-java files
-** Fully type safe
 # *Light-weight, easy-to-use*
 ** Just one parsing phase (no lexer code required)
 ** Small, simple API
 ** Library is ca. 300 Kb with no further dependencies
 
-Even though _parboiled_ was designed less for speed than for ease-of-use and manageability its parsing performance is more than sufficient for most applications. It can parse its own Java 5 sources (see the [[Java Parser]] example) at a rate of approx. 30,000 lines or 1 million characters per second on one core of a 2.4 GHz Intel Core 2 Duo (under OS/X Java 6).
-However, it does not currently support packrat parsing and "memoization":http://en.wikipedia.org/wiki/Memoization and therefore might exhibit exponential timing behavior in the (academic) worst case. But, as Roman R. Redziejowski has shown in a "paper from Feb. 2007":http://home.swipnet.se/redz/roman/papers/Parsing.pdf, packrat parsing with its huge memory cost is often times overkill for practical languages, as most of these exhibit very little backtracking behavior in reality.
+Even though _parboiled_ was originally designed less for speed than for ease-of-use and manageability its parsing performance has improved significantly since its early releases and is now more than sufficient for most applications. It can parse its own Java 5 sources (see the [[Java Parser]] example) at a rate of approx. 50,000 lines or 1.8 million characters per second on one core of a 2.4 GHz Intel Core i5 (under OS/X Java 6).
+
 
 <!-- please do not remove the GA tracking snippet below -->
 <script type="text/javascript">var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
