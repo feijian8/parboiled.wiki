@@ -13,19 +13,19 @@ The evaluation of any action expression happens in the context of a rule. When a
 
 Consider this rule definition for example:
 
-bc. public Rule a() {
+bc. public Rule A() {
     return sequence(
-        b(),
-        c(),
+        B(),
+        C(),
         actions.doSomething(),
-        d()
+        D()
     );
 }
 
-At the time the action _doSomething_ is called the parse tree nodes for sub rule _b_ and _c_ will be available, along with their complete sub trees. Obviously, since sub rule _d_ has not yet run there is no node or sub tree available for it. The node for the current rule _a_ has not yet been built either. It will only be built once the action and the following sub rule _d_ have completed successfully.
-Rule _a_ can be though of as being "open" at the time the action is called. The "Context":http://sirthias.github.com/parboiled/api/org/parboiled/Context.html available to the action (if it implements the "ContextAware":http://sirthias.github.com/parboiled/api/org/parboiled/ContextAware.html interface) method serves (among other things) as a "builder":http://en.wikipedia.org/wiki/Builder_pattern for the node to be created for rule _a_ in the event of a successful match. Most importantly the action can call "Context.setNodeValue":http://sirthias.github.com/parboiled/api/org/parboiled/Context.html#setNodeValue(V) to specify the value object that should be set on the future node for rule _a_.
+At the time the action _doSomething_ is called the parse tree nodes for sub rule _B_ and _C_ will be available, along with their complete subtrees. Obviously, since sub rule _D_ has not yet run there is no node or sub tree available for it. The node for the current rule _A_ has not yet been built either. It will only be built once the action and the following sub rule _D_ have completed successfully.
+Rule _A_ can be though of as being "open" at the time the action is called. The "Context":http://sirthias.github.com/parboiled/api/org/parboiled/Context.html available to the action (if it implements the "ContextAware":http://sirthias.github.com/parboiled/api/org/parboiled/ContextAware.html interface) method serves (among other things) as a "builder":http://en.wikipedia.org/wiki/Builder_pattern for the node to be created for rule _A_ in the event of a successful match. Most importantly the action can call "Context.setNodeValue":http://sirthias.github.com/parboiled/api/org/parboiled/Context.html#setNodeValue(V) to specify the value object that should be set on the future node for rule _A_.
 
-The Context also provides a number of other very useful methods for actions, for example "getSubNodes":http://sirthias.github.com/parboiled/api/org/parboiled/Context.html#getSubNodes() (which would return a list of the nodes 'b' and 'c', but not 'd' in the case of the above example), "getNodeText":http://sirthias.github.com/parboiled/api/org/parboiled/Context.html#getNodeText(org.parboiled.Node), "getTreeValue":http://sirthias.github.com/parboiled/api/org/parboiled/Context.html#getTreeValue() and "getNodeByPath":http://sirthias.github.com/parboiled/api/org/parboiled/Context.html#getNodeByPath(java.lang.String). The latter for example would allow action _doSomething_ to access nodes deeper in the sub tree of rule _b_ or rule _c_ by their relative "path prefix":http://sirthias.github.com/parboiled/api/org/parboiled/support/ParseTreeUtils.html#findNodeByPath(org.parboiled.Node,%20java.lang.String).
+The Context also provides a number of other very useful methods for actions, for example "getSubNodes":http://sirthias.github.com/parboiled/api/org/parboiled/Context.html#getSubNodes() (which would return a list of the nodes 'B' and 'C', but not 'D' in the case of the above example), "getNodeText":http://sirthias.github.com/parboiled/api/org/parboiled/Context.html#getNodeText(org.parboiled.Node), "getTreeValue":http://sirthias.github.com/parboiled/api/org/parboiled/Context.html#getTreeValue() and "getNodeByPath":http://sirthias.github.com/parboiled/api/org/parboiled/Context.html#getNodeByPath(java.lang.String). The latter for example would allow action _doSomething_ to access nodes deeper in the sub tree of rule _B_ or rule _C_ by their relative "path prefix":http://sirthias.github.com/parboiled/api/org/parboiled/support/ParseTreeUtils.html#findNodeByPath(org.parboiled.Node,%20java.lang.String).
 Note that for most of these methods there exist respective action argument helpers (see [[Action Expression Helpers]]) that not only help to keep your action methods small but also move node selection from the action up into the rule definition where it is easier to adapt should the rule structure change.
 
 All of the discussion so far has been on parse tree state at the same level as the current rule or on _deeper_ levels. There are cases however, when you might want to access parse tree state in levels _above_ the current rule or at the _peer_ level. In order to be able to do this it is helpful to take a look [[The Parsing Process]].
