@@ -28,3 +28,8 @@ The Context also provides a number of other very useful methods for actions, for
 Note that for most of these methods there exist respective action argument helpers (see [[Action Parameters]]) that not only help to keep your action methods small but also move node selection from the action up into the rule definition where it is easier to adapt should the rule structure change.
 
 All of the discussion so far has been on parse tree state at the same level as the current rule or on _deeper_ levels. There are cases however, when you might want to access parse tree state in levels _above_ the current rule or at the _peer_ level. In order to be able to do this it is helpful to take a look [[The Parsing Process]].
+
+
+<!-- please do not remove the GA tracking snippet below -->
+<script type="text/javascript">var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));</script><script type="text/javascript">try { var pageTracker = _gat._getTracker("UA-11564948-1"); pageTracker._trackPageview();} catch(err) {}</script>
