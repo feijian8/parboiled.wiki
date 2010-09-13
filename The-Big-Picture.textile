@@ -7,7 +7,9 @@ Grammar rules are specified by deriving a custom class from "BaseParser":http://
 h4. Actions
 
 The main "BaseParser constructor":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#BaseParser(A) takes one argument, which is usually an instance of your custom class defining parser actions. There is no restriction on your parser action class except for it implementing the "Actions interface":http://sirthias.github.com/parboiled/api/org/parboiled/Actions.html.
+_parboiled_ allows you directly "call" your methods from within the rule definition, which retains type safety and IDE effectiveness.
 
 h4. The Parse Tree
 
-Given an arbitrary input string _parboiled_ runs "executes" your rule definition and constructs a _parse tree_, whose nodes correspond to the recognized rules. Each parse tree node contains the name of the rule it was constructed from, the matched input text (position) as well as an arbitrary payload object that your parse actions might have supplied. Often times these payload objects are used to hold AST nodes.
+Given an arbitrary input string _parboiled_ then "executes" your rule definition and constructs a _parse tree_, whose nodes correspond to the recognized rules. Each parse tree node contains the name of the rule it was constructed from, the matched input text (position) as well as an arbitrary payload object that your parse actions might have supplied. Often times these payload objects are used to hold AST nodes.
+Should the input be invalid (i.e. illegal according to the language defined by your grammar) _parboiled_ will try to recover by removing/inserting characters or resynchronizing. Illegal characters will be marked as illegal in the parse tree. _parboiled_ will never stop parsing prematurely, the generated parse tree always covers the complete input given.
