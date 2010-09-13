@@ -34,20 +34,18 @@ In case the recording run yielded an error location the RecoveringParseRunner ex
 # If no single char fix was able to push the next error location beyond the current one the runner is forced to resynchronize and re-perform a recording run to determine the next error location. In order to do that the runner first identifies a resynchronization rule, which is the first parent rule that is a "sequence":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#sequence(java.lang.Object,%20java.lang.Object,%20java.lang.Object...) and has already matched at least one character. The runner determines which characters are allowed to follow this resynchronization rule in a legal parse and skips over all characters that do not qualify. 
 # Now that the current parse error has been overcome by either the best single character fix or a resynchronization the runner continues parsing up to the next parse error and begins recovering from that one with step 1.
 
+h3. Keeping track of invalid input characters
 
-h3. Single Character Deletion and Insertion
-
-When an enforced match fails _parboiled_ generates an "Unexpected Input" parse error with a meaningful error message. It then tries to recover by "removing" the illegal character. If the character following the illegal one is acceptable according to the grammar the parser simply skips the illegal character and continues parsing.
-If this strategy fails because the following character is also illegal _parboiled_ tries to "insert" the missing character. It checks whether the illegal character is an acceptable follower of the one currently sought for. If it is the parser assumes that the user has simply forgotten to provide the missing character, generates an empty parse tree node for it and continues parsing as if the missing character had been in the input.
-
-h3. Resynchronization
-
-If neither single char deletion nor insertion can provide a solution to the current parsing problem the parser gives up on the current rule by consuming all input not in the current _follower set_ and creating an "ILLEGAL" parse tree node that holds these "junk" characters.
-The _follower set_ is the set of characters that can legally follow the current rule invocation in the current rule stack. Upon seeing an unexpected input error that cannot be overcome by single-character deletion or insertion _parboiled_ will crawl up the current rule stack and look at the rules that follow the current rule invocation. The characters that these following rules expect as their first input constitute the follower set. The effect is that once all input not in the _follower set_ has be consumed away the parser can continue parsing with a rule that follows the one it has just given up on.
+Before version 0.9.5.0 _parboiled_ created special parse tree nodes for illegal characters. This made parse tree navigation and node selection more difficult since you could not rely on a rigidly defined parse tree structure as error nodes could potentially appear anywhere in the parse tree.
+Starting with version 0.9.5.0 _parboiled_ does not create illegal character nodes anymore but rather relies completely on the list of parse errors to report illegal characters. Iterating over this list after a parse and looking at the errorLocation and errorCharCount properties of the "InvalidInputErrors":http://sirthias.github.com/parboiled/api/org/parboiled/errors gives you the complete information about which input characters were deemed illegal by the parser.
 
 h3. Consequences for Action Design
 
-Since the parse error recovery strategies outlined above can lead to parse tree structures that are somewhat different from what the language designer considered legal your parser actions should not make too many assumptions on matched input, existing parse tree nodes and the like. Even though parse tree nodes will never contain _more_ input than legal (e.g. a digit rule will never match non-digit characters) it might well be that they contain _less_ input then expected, no input at all or even be missing completely. Also there might be additional nodes in your parse tree with the label "!LLEGAL". To make your actions robust with regard to illegal input you should consider these possibilities during action design.
+Since the parse error recovery strategies outlined above allow parsing even in the presence of parse errors your parser actions should be be capable of dealing with certain unexpected situations if you decide to use the RecoveringParseRunner.
+Single character errors usually do not have any consequences for your actions since the standard action expression helpers like 
+
+
+can lead to parse tree structures that are somewhat different from what the language designer considered legal your parser actions should not make too many assumptions on matched input, existing parse tree nodes and the like. Even though parse tree nodes will never contain _more_ input than legal (e.g. a digit rule will never match non-digit characters) it might well be that they contain _less_ input then expected, no input at all or even be missing completely. Also there might be additional nodes in your parse tree with the label "!LLEGAL". To make your actions robust with regard to illegal input you should consider these possibilities during action design.
 
 
 <!-- please do not remove the GA tracking snippet below -->
