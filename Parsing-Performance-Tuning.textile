@@ -99,6 +99,10 @@ _parboiled_ provides three annotations for controlling the suppression of parse 
 
 For each of these annotations there is a corresponding marker method defined in the "Rule":http://sirthias.github.com/parboiled/api/org/parboiled/Rule.html interface that allows for marking an inner rule (i.e. one without its own rule method) with the corresponding node suppression mode.
 
+h4. Parse-Tree-Less Parsing
+
+You can take the optimization outlined in the last section to the maximum by completely switching to [[Parse-Tree-Less Parsing]]. Typically the speed increase will be between fifty to several hundred percent over the same parser building a complete parse tree.
+
 h4. @Packrat
 
 @Packrat is an optimization that is planned but not yet implemented.
