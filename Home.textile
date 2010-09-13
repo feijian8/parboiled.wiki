@@ -25,7 +25,7 @@ _parboiled_ is a pure Java library that provides a lightweight and easy-to-use, 
 ** [[Calculator3]]
 * [[Building parboiled]]
 * "Javadoc API documentation":http://sirthias.github.com/parboiled/api/
-
+* [[FAQ]]
 
 <!-- please do not remove the GA tracking snippet below -->
 <script type="text/javascript">var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
