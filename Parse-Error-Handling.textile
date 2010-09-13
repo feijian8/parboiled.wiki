@@ -20,7 +20,7 @@ The "ReportingParseRunner":http://sirthias.github.com/parboiled/api/org/parboile
 
 h4. The RecoveringParseRunner
 
-The "RecoveringParseRunner":http://sirthias.github.com/parboiled/api/org/parboiled/ReportingParseRunner.html is the most complex of the 4 standard ParseRunner implementations as it provides for automatic, intelligent recovery of most single character parse errors and makes sure that the complete input text is  
+The "RecoveringParseRunner":http://sirthias.github.com/parboiled/api/org/parboiled/ReportingParseRunner.html is the most complex of the 4 standard ParseRunner implementations as it provides for automatic, intelligent recovery of most single character parse errors and makes sure that the complete input text is parsed
 
 
 
@@ -28,34 +28,6 @@ A common requirement for example is that the parser should never stop parsing pr
 
 The strategy that _parboiled_ uses is similar (but somewhat superior) to the one employed by "ANTLR":http://www.antlr.org, which itself is based on the thoughts of many smart people having thought about parsers already a long time ago. Essentially, _parboiled_ tries to perform single-character deletion or insertion upon stumbling upon an unexpected input, if possible. If not, _parboiled_ consumes all illegal characters up to the point where the current character is a member of the _follower set_ and then exits the rule (see below for more details on this).
 
-h3. Unexpected Input and Rule Enforcement
-
-Since PEG parsing is done via recursive descent parsers the failing of a rule and subsequent backtracking is a completely normal part of the parsing process. As such it is difficult for the parser to decide whether the current mismatch of a rule is due to the fact that another rule in a potentially very remote part of the grammar will accept the current input (and therefore backtracking is the way to go) or whether the current input really is erroneous.
-_parboiled_ deals with this problem with the concept of _enforcement_.
-When a rule match is tried against the current input this match can either be enforced or not enforced. If it is enforced a mismatch of the rule will create a parse error. If the match is not enforced then _parboiled_ will simply backtrack upon a mismatch and continue trying other alternatives. The current enforcement state, i.e. the question of whether the current rule match is enforced or not, is something that trickles down the rule chain as the parsing process progresses.
-The top-level rule you start the parser with is always enforced. This means that the "ParsingResult":http://sirthias.github.com/parboiled/api/org/parboiled/support/ParsingResult.html you receive back from the parser contains at least one "ParseError":http://sirthias.github.com/parboiled/api/org/parboiled/support/ParseError.html if the input does not satisfy the language. Whether the sub rule calls of the rule are then also enforced depends on the rule type. The following table shows how the different primitives deal with enforcement:
-
-|_. Primitive |_. Sub rule enforcement |
-| "sequence":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#sequence(java.lang.Object,%20java.lang.Object,%20java.lang.Object...) | All sub rules are enforced if this rule is enforced |
-| "firstOf":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#firstOf(java.lang.Object,%20java.lang.Object,%20java.lang.Object...) | Sub rules are never enforced |
-| "zeroOrMore":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#zeroOrMore(java.lang.Object) | Sub rule is never enforced |
-| "oneOrMore":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#oneOrMore(java.lang.Object) | If this rule is enforced the sub rule is enforced during the first match and never enforced thereafter |
-| "optional":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#optional(java.lang.Object) | Sub rule is never enforced |
-| "test":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#test(java.lang.Object) | Sub rule is  enforced if this rule is enforced |
-| "testNot":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#testNot(java.lang.Object) | Sub rule is never enforced |
-| "enforcedSequence":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#enforcedSequence(java.lang.Object,%20java.lang.Object,%20java.lang.Object...) | First sub rule is enforced if this rule is enforced, all following sub rules are *always* enforced |
-
-As you can see not all primitives carry an enforcement of themselves on to their sub rules. In a large grammar this will lead to the problem that rules that are on deeper level of the grammar will likely never be enforced because they have a high chance of having an _optional_ or _firstOf_ rule (for example) in their ancestor chain. This is why _parboiled_ introduces one more primitive, the "enforcedSequence":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#enforcedSequence(java.lang.Object,%20java.lang.Object,%20java.lang.Object...). An enforcedSequence acts just like a normal sequence, with the one exception that all sub rules except for the first one are always enforced.
-Consider the following example to understand the consequences (taken from the [[Calculator]] example):
-
-bc. public Rule parens() {
-    return enforcedSequence('(', expression(), ')');
-}
-
-This rule describes the option of setting a calculator expression into parentheses, thereby grouping it to override operator precedence. As designers of the language we know that, once the parser sees an opening parenthesis there *has* to be an expression following. And after the expression was successfully parsed there *has* to be a closing parenthesis. There is no other option. So basically we can enforce the second and third sub rule after having successfully matched the first one, no matter how deep we are in a potential iteration somewhere in an upper level rule (iterations are per se never enforced).
-You can look at rule enforcement as a way to set boundaries to the parsers backtracking efforts. The parser will never backtrack out of an enforced rule. Enforcement basically "fences the parser in" and forces it to find a solution within a certain sub part of your grammar. You can also see it as a way to improve the quality of the parse error messages that are created for certain illegal inputs by causing their construction closer to the actual source of the problem.
-
-Another aspect of enforcedSequences is, that once a parser action is executed in a rule, this rule should not be allowed to silently fail and cause the parser to backtrack if whatever the action has done cannot be safely thrown away. Since backtracking does not provide an "undo" hook side effects of the action will prevail even though the parser has backtracked out of the rule triggering the action. These are cases where enforcedSequences can make sure that a parse error is created right at that point during the parsing process, so any such action effects cannot go unnoticed. As long as parser actions only decorate the parse tree with value objects (like AST nodes) this should never be a problem though, since these actions should not have any side effects that would have to be unrolled. In the case of a rule failing after the value object creation the corresponding parse tree node will simply not be created and the created value object be discarded.
 
 h3. Single Character Deletion and Insertion
 
