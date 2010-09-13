@@ -31,3 +31,8 @@ In the end, when you call your top level rule method to pass it to the "parse":h
 h4. Matchers
 
 As you might have already seen in the API documentation the "Rule":http://sirthias.github.com/parboiled/api/org/parboiled/Rule.html interface is nothing but a marker interface without actual methods. The classes actually implementing this interface are defined in package org.parboiled.matchers. There is one Matcher class for every rule primitive (a SequenceMatcher, a OneOrMoreMatcher and so on), which implements the logic for this particular rule type. So the Rule "tree" is in fact a Matcher "tree". However, most of the time you will not need to know about these _parboiled_ internals, but rather concentrate on working with the parse tree.
+
+
+<!-- please do not remove the GA tracking snippet below -->
+<script type="text/javascript">var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));</script><script type="text/javascript">try { var pageTracker = _gat._getTracker("UA-11564948-1"); pageTracker._trackPageview();} catch(err) {}</script>
