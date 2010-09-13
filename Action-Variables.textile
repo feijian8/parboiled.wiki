@@ -18,10 +18,38 @@ bc. Rule Verbatim() {
 This rule parses a "verbatim" Markdown construct, which consists of one or more indented lines of text. The indented lines can be separated by completely blank lines, which should also be matched by the rule if they are followed by at least one more indented line.
 The job of the rule is to create an AST node object and initialize it with the matched text (without the line indentations).
 
-In order to be able to build this text argument to the AST node it is helpful to have access to a string variable that serves as a temporary container for the built string.
-In a normal Java method you would simply use a local variable for the job, however, since the rule method only contains a "declaration" of therule 
+In order to be able to build this text argument to the AST node it is helpful to have access to a string variable that serves as a temporary container for the built string. In a normal Java method you would simply use a local variable for the job, however, since the rule method only contains the "declaration" of the rule and not the code actually run during the rule match a normal local variable wouldn't help. It would only be available during rule construction and not during rule execution.
+This is why _parboiled_ comes with a class called "Var":http://sirthias.github.com/parboiled/api/org/parboiled/support/Var.html, which serves as a kind of "local variable" for the rules execution phase. Var objects wrap an internal value of an arbitrary (reference) type, can have an initial value, allow read/write access to their values and can be passed around as parameters to nested rule methods. Each rule invocation (i.e. rule matching attempt) receives its own Var  scope (which is automatically initialized with the initial value), so actions in recursive rules work just like expected. Additionally the "Var":http://sirthias.github.com/parboiled/api/org/parboiled/support/Var.html class defines a couple of convenient helper methods that are optimized for the use of Vars in action expressions which always have to return a boolean value.
+(The "StringVar":http://sirthias.github.com/parboiled/api/org/parboiled/support/StringVar.html class from the example above is nothing but a simple specialization of a Var<String> that defines even more helper methods optimized for Strings.)
 
+Var objects generally behave just like local variables with one exception, outlined in the following example:
 
-Starting with version 0.9.7.0 _parboiled_ supports the use of "action variables" as modeled by the "Var":http://sirthias.github.com/parboiled/api/org/parboiled/support/Var.html class.
+bc.. Rule A() {
+    Var<Integer> i = new Var<Integer>();
+    return Sequence(
+        ...,
+        i.set(42),
+        B(i),
+        action(i.get())
+    );
+}
 
-When you 
+Rule B(Var<Integer> i) {
+    return Sequence(
+        ...,
+        i.set(26)
+    );
+}
+
+p. When rule method A passes a Var defined in its scope to another rule method B as a parameter and an action in rule method B writes to this Var all actions in rule method A running after B will "see" this newly written value. In the preceding example the action running last in rule A will receive the argument 26 and not 42 as would be the case with local Integer variable. 
+If this is not intended this behavior can be prevented by inserting "enterFrame":http://sirthias.github.com/parboiled/api/org/parboiled/support/Var.html#enterFrame() and "exitFrame":http://sirthias.github.com/parboiled/api/org/parboiled/support/Var.html#exitFrame() calls before and after the call to rule method B respectively (which is essentially what _parboiled_ does automatically for each new invocation of rule A in order to properly deal with rule recursions):
+
+bc. Rule A() {
+    Var<Integer> i = new Var<Integer>();
+    return Sequence(
+        ...,
+        i.set(42) && i.enterFrame(),
+        B(i),
+        i.exitFrame() && action(i.get())
+    );
+}
