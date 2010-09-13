@@ -29,7 +29,7 @@ _parboiled_ is released under the "Apache License 2.0":http://en.wikipedia.org/w
 ** [[Calculators]]
 ** [[Time Parser]]
 ** [[Java Parser]]
-** [[PEG Translator]]
+** [[Markdown processor]]
 * [[Building parboiled]]
 * "Javadoc API documentation":http://sirthias.github.com/parboiled/api/
 * [[FAQ]]
