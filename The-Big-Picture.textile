@@ -14,7 +14,7 @@ h3. The Parse Tree
 Given an arbitrary input string _parboiled_ "executes" your rule definition and constructs a _parse tree_, whose nodes correspond to the recognized rules. Each parse tree "Node":http://sirthias.github.com/parboiled/api/org/parboiled/Node.html contains a reference to the "Matcher":http://sirthias.github.com/parboiled/api/org/parboiled/matchers/Matcher.html of the rule it was constructed from, the matched input text (position) as well as an arbitrary payload object that your parse actions might have supplied. Often times these payload objects are used to hold AST nodes.
 The parse tree can be viewed as the record of what rules have matched a given input.
 
-h4. The Parse Runner
+h3. The ParseRunner
 
 The "ParseRunner":http://sirthias.github.com/parboiled/api/org/parboiled/ParseRunner.html is responsible for "supervising" a parsing run and optionally apply additional logic, most importantly the handling of illegal input characters (according to the grammar), aka parse errors.
 When you perform a parsing run with _parboiled_ you can choose from these 4 predefined ParseRunners:
