@@ -3,7 +3,7 @@ _parboiled for Java_ contains all of _parboileds_ library elements except for al
 These are the steps required for using _parboiled for Java_:
 
 # Download the latest "parboiled4j-{version}.jar" and put it into your classpath
-# Decide on the type _V_ you would like your parser value stack to be parameterized with and derive your parser class from "BaseParser<V>":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html
+# Decide on the type _V_ you would like your parser value stack to be parameterized with and create a custom parser class deriving from "BaseParser<V>":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html
 # Add one or more rule methods with return type "Rule":http://sirthias.github.com/parboiled/javadoc/org/parboiled/Rule.html.
 # Create an instance of your parser with a call to "Parboiled.createParser":http://sirthias.github.com/parboiled/javadoc/org/parboiled/Parboiled.html#createParser(java.lang.Class,%20java.lang.Object...)
 # Call the rule method of your parser that builds the root rule of your grammar to create the rule tree
