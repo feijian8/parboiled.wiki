@@ -31,7 +31,7 @@ Additionally to the primitive methods listed in the table above the following pr
 | EMPTY | Explicitly matches nothing |
 | EOI | Matches the special "EOI":http://sirthias.github.com/parboiled/javadoc/org/parboiled/support/Characters.html#EOI character |
 | ch(char) | Explicitly creates a rule matching one single character |
-| <string> - <string> | Matches a character from a given range (the two string have to be single character strings!) |
+| {string} - {string} | Matches a character from a given range (the two strings must be single character strings) |
 | anyOf(string) | Matches any one of the given strings characters |
 | ignoreCase(char) | Matching one single character case-independently |
 | ignoreCase(string) | Matching a given string case-independently |
