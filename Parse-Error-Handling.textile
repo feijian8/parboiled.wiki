@@ -1,6 +1,27 @@
 The proper handling of illegal input (with regard to the language defined by your grammar) is a key feature of any parser that is to be used in real-world projects, and it's one of the big drawbacks of regular expressions. For example, if you have a user provide input in a custom "DSL":http://en.wikipedia.org/wiki/Domain_Specific_Language you can almost be sure he or she will make syntactic and/or semantic mistakes at some point.
 The latter ones will have to be caught and reported by higher levels of your application, however, the syntactic ones can and should be caught, reported and dealt with directly in the parser.
 
+_parboiled_ gives you a choice of how you would like your parser to deal with parse errors by offering 4 different "ParseRunner":http://sirthias.github.com/parboiled/api/org/parboiled/ParseRunner.html implementations.
+
+h3. The BasicParseRunner
+
+The "BasicParseRunner":http://sirthias.github.com/parboiled/api/org/parboiled/BasicParseRunner.html is the simplest option. It does not perform any error handling and simply causes the parsing run to mismatch if the input is invalid with regard to the given grammar rule.
+In that regard it behaves just like regular expression engines.
+It performs exactly one parsing run and is the fastest of the 4 standard ParseRunner implementations.
+
+h3. The RecordingParseRunner
+
+The "RecordingParseRunner":http://sirthias.github.com/parboiled/api/org/parboiled/RecordingParseRunner.html adds only one little feature to the BasicParseRunner: It keeps track of the furthest input location successfully matched in the stream of input characters. The location immediately following it must be an error location if the given grammar rule did not match.
+Just like the BasicParseRunner the RecordingParseRunner always performs exactly one parsing run.
+
+h3. The ReportingParseRunner
+
+The "ReportingParseRunner":http://sirthias.github.com/parboiled/api/org/parboiled/ReportingParseRunner.html does not offer any error recovery functionality yet but properly reports the first parse error found in the given input. It performs exactly one parsing run on error free input but internally triggers a second, "reporting run" should the input contain a parse error. During the second run the ReportingParseRunner knows what the location of the first parse error is and "watches" the behavior of the parser as it tries to match the erroneous character in order to create a meaningful error message for the user. It then creates an "InvalidInputError":http://sirthias.github.com/parboiled/api/org/parboiled/errors/InvalidInputError.html instance and adds it to the list of parse errors returned in the "ParsingResult":http://sirthias.github.com/parboiled/api/org/parboiled/support/ParsingResult.html.
+
+h4. The RecoveringParseRunner
+
+The "RecoveringParseRunner":http://sirthias.github.com/parboiled/api/org/parboiled/ReportingParseRunner.html is the most complex of the 4 standard ParseRunner implementations as it provides for automatic, intelligent recovery of most single character parse errors and 
+
 
 
 A common requirement for example is that the parser should never stop parsing prematurely, i.e. before the complete input has been consumed. This can be important for example in the case that syntax highlighting is to be performed, which should cover a whole input file and not just the part up to the first parsing problem.
