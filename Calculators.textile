@@ -9,7 +9,7 @@ Number ← Digit+
 Parents ← '(' expression ')'
 Digit ← [0-9]
 
-The calculator examples 1 through 5 gradually add more functionality to the parser and are a worthy source of inspiration for _parboiled_ newbies and advanced users alike.
+The calculator examples 1 through 6 gradually add more functionality to the parser and are a worthy source of inspiration for _parboiled_ newbies and advanced users alike.
 
 <!-- please do not remove the GA tracking snippet below -->
 <script type="text/javascript">var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
