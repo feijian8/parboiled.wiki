@@ -21,7 +21,7 @@ These are the main features _parboiled_ offers:
 # *Light-weight, easy-to-use*
 ** Just one parsing phase (no lexer code required)
 ** Small, simple API
-** Library is ca. 250 Kb with no further dependencies
+** Library is ca. 280 Kb with no further dependencies
 
 Even though _parboiled_ was designed less for speed than for ease-of-use and manageability its parsing performance is more than sufficient for most applications. It can parse its own Java 5 sources (see the [[Java Parser]] example) at a rate of approx. 20,000 lines or 700,000 characters per second on one core of a 2.4 GHz Intel Core 2 Duo (under OS/X Java 6).
 However, it does not currently support packrat parsing and "memoization":http://en.wikipedia.org/wiki/Memoization and therefore might exhibit exponential timing behavior in the (academic) worst case. But, as Roman R. Redziejowski has shown in a "paper from Feb. 2007":http://home.swipnet.se/redz/roman/papers/Parsing.pdf, packrat parsing with its huge memory cost is often times overkill for practical languages, as most of these exhibit very little backtracking behavior in reality.
