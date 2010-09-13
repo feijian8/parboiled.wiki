@@ -2,6 +2,23 @@
 
 _parboiled_ is a pure Java library that provides a lightweight and easy-to-use, yet powerful and elegant PEG parsing facility. "Parsing expression grammars":http://en.wikipedia.org/wiki/Parsing_expression_grammar (PEGs) are an alternative to "context free grammars":http://en.wikipedia.org/wiki/Context-free_grammar (CFGs) for formally specifying syntax, they make a good replacement for regular expressions and generally have quite a few advantages over the "traditional" way of building parsers via CFGs.
 
+* [[Motivation]]
+* [[Features]]
+* [[Simple Example]]
+* [[Getting Started]]
+** [[Installation]]
+** [[Parser Rules]]
+** [[Parser Actions]]
+* [[Advanced Use]]
+** [[AST Construction]]
+** [[Parse Error Recovery]]
+** [[White Space Gobbling]]
+* [[Examples]]
+** [[Calculator1]]
+** [[Calculator2]]
+** [[Calculator3]]
+** [[ABC Grammar]]
+
 h2. Motivation
 
 _parboiled_ was born out of frustration over existing parser building tools for Java. The huge increase in popularity dynamic languages (like Ruby or Groovy) have seen in recent years stems to a good part from the ease with which they lend themselves to advanced parsing and modelling of ("Domain Specific Languages":http://en.wikipedia.org/wiki/Domain_Specific_Language (DSLs).
@@ -38,7 +55,7 @@ _parboiled_ offers many features other parser building tools like "ANTLR":http:/
 
 _parboiled_ was designed less for speed than for ease-of-use and manageability. Currently it does not support packrat parsing and "memoization":http://en.wikipedia.org/wiki/Memoization and therefore might exhibit exponential timing behavior in the (academic) worst case. However, as Roman R. Redziejowski has shown in a "paper from Feb. 2007":http://home.swipnet.se/redz/roman/papers/Parsing.pdf packrat parsing with its huge memory cost is often times overkill for practical languages, as most of these exhibit very little backtracking behavior in reality.
 
-h2. Examples please!
+h2. Simple example
 
 To give you a feel for what grammar specification looks like with _parboiled_ consider the following classic "calculator" example, with these rules in a simple pseudo notation:
 
@@ -99,3 +116,7 @@ CalculatorParser parser = Parboiled.createParser(CalculatorParser.class, null);
 ParsingResult<?> result = parser.parse(parser.expression(), input);
 
 The ParsingResult object would then contain (among other things) the root of the parse tree for the expression.
+
+In general _parboiled_ was designed to make your rule specification as clean and readable as possible under the contraints of the java syntax. For more examples (including actions, AST construction, etc.) please see
+
+[[Examples]]
