@@ -1,26 +1,39 @@
 <span style="color:lightsteelblue;font-size:72px;font-weight:bold">parboiled</span>
 
-*parboiled* is a pure Java library that provides a lightweight and easy-to-use, yet powerful and elegant PEG parsing facility. "Parsing expression grammars":http://en.wikipedia.org/wiki/Parsing_expression_grammar (PEGs) are an alternative to "context free grammars":http://en.wikipedia.org/wiki/Context-free_grammar (CFGs) for formally specifying syntax, they make a good replacement for regular expressions and generally have quite a few advantages over the "traditional" way of building parsers via CFGs.
+_parboiled_ is a pure Java library that provides a lightweight and easy-to-use, yet powerful and elegant PEG parsing facility. "Parsing expression grammars":http://en.wikipedia.org/wiki/Parsing_expression_grammar (PEGs) are an alternative to "context free grammars":http://en.wikipedia.org/wiki/Context-free_grammar (CFGs) for formally specifying syntax, they make a good replacement for regular expressions and generally have quite a few advantages over the "traditional" way of building parsers via CFGs.
 
 h2. Motivation
 
-*parboiled* was born out of frustration over existing parser building tools for Java. The huge increase in popularity dynamic languages (like Ruby or Groovy) have seen in recent years stems to a good part from the ease with which they lend themselves to advanced parsing and modelling of ("Domain Specific Languages":http://en.wikipedia.org/wiki/Domain_Specific_Language (DSLs).
+_parboiled_ was born out of frustration over existing parser building tools for Java. The huge increase in popularity dynamic languages (like Ruby or Groovy) have seen in recent years stems to a good part from the ease with which they lend themselves to advanced parsing and modelling of ("Domain Specific Languages":http://en.wikipedia.org/wiki/Domain_Specific_Language (DSLs).
 For many projects a small DSL makes an elegant user interface, providing rich expressiveness and flexibility without the need for a complex GUI. Even though DSLs are far from the only use case for "parsers":http://en.wikipedia.org/wiki/Parsers they are one area, where traditional parsing support tools for languages like Java don't really shine. They are simply too heavy, too hard to use and too complex to integrate. Many times supporting a DSL is not the centerpiece of a project (as it is for example in a compiler) but rather an elegant way of solving one of many problems. Therefore you might not want to dedicate too much time to the theory of "context free grammars":http://en.wikipedia.org/wiki/Context-free_grammar, "lexing":http://en.wikipedia.org/wiki/Lexing and external parser generators. You just want to somehow specify what your DSL looks like and get it to work.
 
-Enter *parboiled*!
+Enter _parboiled_!
 
-h3. Features
+h2. Features
 
-*parboiled* offers many features other parser building tools like "ANTLR":http://www.antlr.org/, or "Rats!":http://cs.nyu.edu/rgrimm/xtc/rats.html do not:
+_parboiled_ offers many features other parser building tools like "ANTLR":http://www.antlr.org/, or "Rats!":http://cs.nyu.edu/rgrimm/xtc/rats.html do not:
 
-# Language definition directly in Java source
+# *Language definition directly in Java source*
 ** No external, custom format non-Java files
 ** No proprietary syntax to learn
-** Full IDE support (syntax highlighting, code navigation, refactoring, etc.)
-# Very easy integration
-** One library, two JARs
+** No break in IDE support (syntax highlighting, code navigation, refactoring, etc.)
+# *Real-world ready*
+** Full expressive power of "Parsing Expression Grammars":http://en.wikipedia.org/wiki/Parsing_expression_grammar
+** State-of-the-art parse error recovery
+** Meaningful parse error messages
+# *Very easy integration*
+** One library, one JAR (plus dependency on "cglib":http://cglib.sourceforge.net/)
 ** No external parser generator tools to manage
 ** No special steps complicating your build process
 ** No "untouchable", generated source files in your project structure
-# Light-weight
-** 
+** Open and flexible architecture to integrate easily into existing class structures
+# *Enforces cleanliness and maintainability*
+** Strict separation of parser rules and parser actions
+** No java code in non-java files
+** Fully type safe
+# *Light-weight, easy-to-use*
+** Just one parsing phase (no lexer code required)
+** Small, simple API
+** Library is ca. 120 Kb (plus dependency on "cglib":http://cglib.sourceforge.net/)
+
+_parboiled_ was designed less for speed than for ease-of-use and manageability. Currently it does not support packrat parsing and "memoization":http://en.wikipedia.org/wiki/Memoization and therefore might exhibit exponential timing behavior in the (academic) worst case. 
