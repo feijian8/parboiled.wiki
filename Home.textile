@@ -6,6 +6,10 @@ _parboiled_ is a mixed Java/Scala library providing for lightweight and easy-to-
 &rarr; "parboiled 0.9.8 released":http://www.decodified.com/parboiled/2010/08/12/parboiled_0.9.8_released.html
 </p>
 
+h4. Support, Feedback, General Discussion
+
+Please check out the _parboiled_ mailing list and forum at "users.parboiled.org":http://users.parboiled.org !
+
 h4. Documentation
 
 * [[Motivation]]
@@ -49,8 +53,6 @@ h4. Documentation
 * "Javadoc API documentation":http://sirthias.github.com/parboiled/javadoc/
 * "Scaladoc API documentation":http://sirthias.github.com/parboiled/scaladoc/
 * "Change Log":http://github.com/sirthias/parboiled/blob/master/CHANGELOG
-
-p. *For support, feedback and general discussion please use the _parboiled_ user mailing list & forum at "users.parboiled.org":http://users.parboiled.org !*
 
 
 <!-- please do not remove the GA tracking snippet below -->
