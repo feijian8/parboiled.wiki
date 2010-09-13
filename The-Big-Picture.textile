@@ -1,5 +1,3 @@
 _parboiled_ provides a recursive descent "PEG":http://en.wikipedia.org/wiki/Parsing_expression_grammar parser implementation that operates on "PEG":http://en.wikipedia.org/wiki/Parsing_expression_grammar grammar rules you specify. Your grammar specification can include calls to parser actions which perform arbitrary logic at any given point during the parsing process, for example in order to augment input recognition with custom conditions or to construct an "Abstract Syntax Tree":http://en.wikipedia.org/wiki/Abstract_syntax_tree (AST).
 
 h3. Grammar Rules
-
-A "PEG grammar":http://en.wikipedia.org/wiki/Parsing_expression_grammar consists of an arbitrary number of *rules* (sometimes also called _productions_) that are compositions of other rules, _terminals_ (essentially characters or strings) and the following seven primitive rules:
