@@ -6,9 +6,8 @@ Grammar rules are specified by deriving a custom class from "BaseParser":http://
 
 h3. Actions
 
-The main "BaseParser constructor":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#BaseParser(A) takes one argument, which is usually an instance of your custom class defining parser actions. There is no restriction on your parser action class except for it implementing the "Actions":http://sirthias.github.com/parboiled/api/org/parboiled/Actions.html interface.
-_parboiled_ allows you to directly "call" your methods from within the rule definition, which retains type safety and IDE effectiveness.
-Your action code has access to the current state of the parsing process (most importantly the parse tree nodes that have already been constructed) through the current "Context":http://sirthias.github.com/parboiled/api/org/parboiled/Context.html. Additionally actions can actively influence the matching process by returning an "ActionResult":http://sirthias.github.com/parboiled/api/org/parboiled/ActionResult.html.
+_parboiled_ allows you to use arbitrary boolean expressions in your rule definitions. These "action expressions" will be evaluated whenever _parboiled_ "comes across" them during a parsing run. They can check custom conditions, invoke action methods, ... basically any logic you want to be run during a parse. Since they are regular Java expressions they retain full type safety and IDE effectiveness.
+Your action code has access to the current state of the parsing process (e.g. the parse tree nodes that have already been constructed) through the current "Context":http://sirthias.github.com/parboiled/api/org/parboiled/Context.html. Action expressions can actively influence the matching process by evaluating to either true or false, which results in the current parsing rule to either continue parsing or fail immediately.
 
 h3. The Parse Tree
 
