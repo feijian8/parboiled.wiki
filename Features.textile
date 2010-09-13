@@ -18,6 +18,7 @@ _parboiled_ offers many features other parser building tools like "ANTLR":http:/
 ** Strict separation of parser rules and parser actions
 ** No java code in non-java files
 ** Fully type safe
+** Optional, clean and simple [[White Space Gobbling]]
 # *Light-weight, easy-to-use*
 ** Just one parsing phase (no lexer code required)
 ** Small, simple API
