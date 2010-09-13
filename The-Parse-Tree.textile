@@ -1,0 +1,6 @@
+In order to be able to use _parboiled_ effectively you will need to understand the way _parboiled_ builds parse trees.
+A parse tree is the main structure that 
+
+
+Given an arbitrary input string parboiled “executes” your rule definition and constructs a parse tree, whose nodes correspond to the recognized rules. Each parse tree Node contains the name of the rule it was constructed from, the matched input text (position) as well as an arbitrary payload object that your parse actions might have supplied. Often times these payload objects are used to hold AST nodes.
+Should the input be invalid (i.e. illegal according to the language defined by your grammar) parboiled will try to recover by removing/inserting characters or resynchronizing. Illegal characters will be marked as illegal in the parse tree. parboiled will never stop parsing prematurely, the generated parse tree always covers the complete input given. (see Parse Error Recovery?)
