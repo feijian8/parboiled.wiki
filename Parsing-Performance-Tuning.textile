@@ -84,6 +84,13 @@ p. you cannot simply move C first. If you did C would always match and A and B w
 
 h3. Optimizing grammar execution
 
-h4. @SupressNode / @SuppressSubnodes
+Apart from optimizing the grammar itself for increased parsing performance you can also tweak the way in which _parboiled_ matches the various rules of your grammar.
+
+h4. @SupressNode / @SuppressSubnodes / @SkipNode
+
+One very effective way of increasing parsing performance is to suppress the creation of all parse tree branches that are not required for parser actions and AST node creation. Since a full parse tree contains at least as many nodes as there are characters in the input text building this complete parse tree can consume a significant amount of time and memory. Reducing the size of the created parse tree by cutting away unused lower branches is therefore very much worthwhile for application where parsing performance is essential.
+
+_parboiled_ 
+
 
 h4. @Packrat
