@@ -1,0 +1,56 @@
+The proper handling of illegal input (with regard to the language defined by your grammar) is a key feature of any parser that is to be used in real-world projects, and it's one of the big drawbacks of regular expressions. For example, if you have a user provide input in a custom "DSL":http://en.wikipedia.org/wiki/Domain_Specific_Language you can almost be sure he or she will make syntactic and/or semantic mistakes at some point.
+The latter ones will have to be caught and reported by higher levels of your application, however, the syntactic ones can and should be caught, reported and dealt with directly in the parser.
+
+
+
+A common requirement for example is that the parser should never stop parsing prematurely, i.e. before the complete input has been consumed. This can be important for example in the case that syntax highlighting is to be performed, which should cover a whole input file and not just the part up to the first parsing problem.
+
+The strategy that _parboiled_ uses is similar (but somewhat superior) to the one employed by "ANTLR":http://www.antlr.org, which itself is based on the thoughts of many smart people having thought about parsers already a long time ago. Essentially, _parboiled_ tries to perform single-character deletion or insertion upon stumbling upon an unexpected input, if possible. If not, _parboiled_ consumes all illegal characters up to the point where the current character is a member of the _follower set_ and then exits the rule (see below for more details on this).
+
+h3. Unexpected Input and Rule Enforcement
+
+Since PEG parsing is done via recursive descent parsers the failing of a rule and subsequent backtracking is a completely normal part of the parsing process. As such it is difficult for the parser to decide whether the current mismatch of a rule is due to the fact that another rule in a potentially very remote part of the grammar will accept the current input (and therefore backtracking is the way to go) or whether the current input really is erroneous.
+_parboiled_ deals with this problem with the concept of _enforcement_.
+When a rule match is tried against the current input this match can either be enforced or not enforced. If it is enforced a mismatch of the rule will create a parse error. If the match is not enforced then _parboiled_ will simply backtrack upon a mismatch and continue trying other alternatives. The current enforcement state, i.e. the question of whether the current rule match is enforced or not, is something that trickles down the rule chain as the parsing process progresses.
+The top-level rule you start the parser with is always enforced. This means that the "ParsingResult":http://sirthias.github.com/parboiled/api/org/parboiled/support/ParsingResult.html you receive back from the parser contains at least one "ParseError":http://sirthias.github.com/parboiled/api/org/parboiled/support/ParseError.html if the input does not satisfy the language. Whether the sub rule calls of the rule are then also enforced depends on the rule type. The following table shows how the different primitives deal with enforcement:
+
+|_. Primitive |_. Sub rule enforcement |
+| "sequence":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#sequence(java.lang.Object,%20java.lang.Object,%20java.lang.Object...) | All sub rules are enforced if this rule is enforced |
+| "firstOf":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#firstOf(java.lang.Object,%20java.lang.Object,%20java.lang.Object...) | Sub rules are never enforced |
+| "zeroOrMore":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#zeroOrMore(java.lang.Object) | Sub rule is never enforced |
+| "oneOrMore":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#oneOrMore(java.lang.Object) | If this rule is enforced the sub rule is enforced during the first match and never enforced thereafter |
+| "optional":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#optional(java.lang.Object) | Sub rule is never enforced |
+| "test":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#test(java.lang.Object) | Sub rule is  enforced if this rule is enforced |
+| "testNot":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#testNot(java.lang.Object) | Sub rule is never enforced |
+| "enforcedSequence":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#enforcedSequence(java.lang.Object,%20java.lang.Object,%20java.lang.Object...) | First sub rule is enforced if this rule is enforced, all following sub rules are *always* enforced |
+
+As you can see not all primitives carry an enforcement of themselves on to their sub rules. In a large grammar this will lead to the problem that rules that are on deeper level of the grammar will likely never be enforced because they have a high chance of having an _optional_ or _firstOf_ rule (for example) in their ancestor chain. This is why _parboiled_ introduces one more primitive, the "enforcedSequence":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#enforcedSequence(java.lang.Object,%20java.lang.Object,%20java.lang.Object...). An enforcedSequence acts just like a normal sequence, with the one exception that all sub rules except for the first one are always enforced.
+Consider the following example to understand the consequences (taken from the [[Calculator]] example):
+
+bc. public Rule parens() {
+    return enforcedSequence('(', expression(), ')');
+}
+
+This rule describes the option of setting a calculator expression into parentheses, thereby grouping it to override operator precedence. As designers of the language we know that, once the parser sees an opening parenthesis there *has* to be an expression following. And after the expression was successfully parsed there *has* to be a closing parenthesis. There is no other option. So basically we can enforce the second and third sub rule after having successfully matched the first one, no matter how deep we are in a potential iteration somewhere in an upper level rule (iterations are per se never enforced).
+You can look at rule enforcement as a way to set boundaries to the parsers backtracking efforts. The parser will never backtrack out of an enforced rule. Enforcement basically "fences the parser in" and forces it to find a solution within a certain sub part of your grammar. You can also see it as a way to improve the quality of the parse error messages that are created for certain illegal inputs by causing their construction closer to the actual source of the problem.
+
+Another aspect of enforcedSequences is, that once a parser action is executed in a rule, this rule should not be allowed to silently fail and cause the parser to backtrack if whatever the action has done cannot be safely thrown away. Since backtracking does not provide an "undo" hook side effects of the action will prevail even though the parser has backtracked out of the rule triggering the action. These are cases where enforcedSequences can make sure that a parse error is created right at that point during the parsing process, so any such action effects cannot go unnoticed. As long as parser actions only decorate the parse tree with value objects (like AST nodes) this should never be a problem though, since these actions should not have any side effects that would have to be unrolled. In the case of a rule failing after the value object creation the corresponding parse tree node will simply not be created and the created value object be discarded.
+
+h3. Single Character Deletion and Insertion
+
+When an enforced match fails _parboiled_ generates an "Unexpected Input" parse error with a meaningful error message. It then tries to recover by "removing" the illegal character. If the character following the illegal one is acceptable according to the grammar the parser simply skips the illegal character and continues parsing.
+If this strategy fails because the following character is also illegal _parboiled_ tries to "insert" the missing character. It checks whether the illegal character is an acceptable follower of the one currently sought for. If it is the parser assumes that the user has simply forgotten to provide the missing character, generates an empty parse tree node for it and continues parsing as if the missing character had been in the input.
+
+h3. Resynchronization
+
+If neither single char deletion nor insertion can provide a solution to the current parsing problem the parser gives up on the current rule by consuming all input not in the current _follower set_ and creating an "ILLEGAL" parse tree node that holds these "junk" characters.
+The _follower set_ is the set of characters that can legally follow the current rule invocation in the current rule stack. Upon seeing an unexpected input error that cannot be overcome by single-character deletion or insertion _parboiled_ will crawl up the current rule stack and look at the rules that follow the current rule invocation. The characters that these following rules expect as their first input constitute the follower set. The effect is that once all input not in the _follower set_ has be consumed away the parser can continue parsing with a rule that follows the one it has just given up on.
+
+h3. Consequences for Action Design
+
+Since the parse error recovery strategies outlined above can lead to parse tree structures that are somewhat different from what the language designer considered legal your parser actions should not make too many assumptions on matched input, existing parse tree nodes and the like. Even though parse tree nodes will never contain _more_ input than legal (e.g. a digit rule will never match non-digit characters) it might well be that they contain _less_ input then expected, no input at all or even be missing completely. Also there might be additional nodes in your parse tree with the label "!LLEGAL". To make your actions robust with regard to illegal input you should consider these possibilities during action design.
+
+
+<!-- please do not remove the GA tracking snippet below -->
+<script type="text/javascript">var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));</script><script type="text/javascript">try { var pageTracker = _gat._getTracker("UA-11564948-1"); pageTracker._trackPageview();} catch(err) {}</script>
