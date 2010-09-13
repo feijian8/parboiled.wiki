@@ -10,4 +10,4 @@ The main "BaseParser constructor":http://sirthias.github.com/parboiled/api/org/p
 
 h4. The Parse Tree
 
-Given an arbitrary input string _parboiled_ runs "executes" your rule definition and constructs a _parse tree_, whose nodes correspond to the recognized rules. Each parse tree node contains the name of the rule it was constructed from, the matched input text (position) as well as an arbitrary payload object that your parse actions might have supplied. Many times these payload objects are used to hold Abstract Syntax Tree nodes.
+Given an arbitrary input string _parboiled_ runs "executes" your rule definition and constructs a _parse tree_, whose nodes correspond to the recognized rules. Each parse tree node contains the name of the rule it was constructed from, the matched input text (position) as well as an arbitrary payload object that your parse actions might have supplied. Often times these payload objects are used to hold AST nodes.
