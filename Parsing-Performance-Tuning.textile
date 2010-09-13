@@ -92,11 +92,13 @@ One very effective way of increasing parsing performance is to suppress the crea
 
 _parboiled_ provides three annotations for controlling the suppression of parse tree node creation. These annotations can be used to decorate rule methods of your parser class and have the following semantics:
 
-|_>. Annotation |_>. Semantic |
+|_<. Annotation |_<. Semantic |
 | "@SuppressNode":http://sirthias.github.com/parboiled/api/org/parboiled/annotations/SuppressNode.html | Suppresses the creation of the parse tree node for the rule and all subrules |
 | "@SuppressSubnodes":http://sirthias.github.com/parboiled/api/org/parboiled/annotations/SuppressSubnodes.html | Suppresses the creation of parse tree nodes for all subrules of the rule |
-| "@SkipNode":http://sirthias.github.com/parboiled/api/org/parboiled/annotations/SkipNode.html | Suppressed the creation of the parse tree node for the rule. All subnodes are directly attached to the node of the parent rule. |
+| "@SkipNode":http://sirthias.github.com/parboiled/api/org/parboiled/annotations/SkipNode.html | Suppresses the creation of the parse tree node for the rule. All subnodes are directly attached to the node of the parent rule. |
 
-
+For each of these annotations there is a corresponding marker method defined in the "Rule":http://sirthias.github.com/parboiled/api/org/parboiled/Rule.html interface that allows for marking an inner rule (i.e. one without its own rule method) with the corresponding node suppression mode.
 
 h4. @Packrat
+
+@Packrat will 
