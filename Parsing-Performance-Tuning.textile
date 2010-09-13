@@ -1,4 +1,4 @@
-In certain applications, where parsing performance is of the essence, you might want to increase the parsing speed of your grammar to the maximum possible with _parboileds_ parsing infrastructure. There are two basic approaches to optimizing parsing performance: Optimizing the parsing grammar itself and optimizing
+In certain applications, where parsing performance is of the essence, you might want to increase the parsing speed of your grammar to the maximum possible with _parboileds_ parsing engine. There are two basic approaches to optimizing parsing performance: Optimizing the parsing grammar itself and optimizing
 _parboileds_ "execution" of the grammar.
 
 h3. Optimizing the parsing grammar
@@ -17,7 +17,8 @@ bc. Rule SomeRule() {
     );
 }
 
-Even though this rule construct is perfectly legal it is not the most efficient for a recursive descent parser that does not perform match memoization (which _parboiled_ not yet supports). It order to successfully match the third alternative of the FirstOf rule in this example _parboiled_ will have to match the rule A three times and the rule B twice, since the first alternative will only fail after A has already been successfully matched and parboiled will have to backtrack to the input position before the A in order to try the second alternative (which in turn will only fail after A and B have been successfully matched).
+Even though this rule construct is perfectly legal it is not the most efficient for a recursive descent parser that does not perform match memoization (which _parboiled_ not currently supports). It order to successfully match the third alternative of the FirstOf rule in this example _parboiled_ will have to match rule A three times and rule B twice, since the first alternative will only fail after A has already been successfully matched and parboiled will have to backtrack to the input position before the A in order to try the second alternative (which in turn will only fail after A and B have been successfully matched).
+
 Rewriting the rule to this construct:
 
 bc. Rule SomeRule() {
@@ -92,9 +93,9 @@ Many times it is not that easy to completely foresee, how a large and possibly c
 
 h4. @MemoMismatches
 
-Currently _parboiled_ only features limited "packratting" support, which is the technique of memoizing the results of previously matched rules for certain input locations to curb the effect of excessive backtracking. However, since "dumb" memoization comes with significant time and memory costs itself its effects on parsing performance heavily depend on the actual grammar, input and implementation details. In-depth testing of various _parboiled_ parsers has shown that the effects of memoization are rarely beneficial to bottom-line parsing speed in real-world grammars.
+Currently _parboiled_ only features limited "packratting" support, which is the technique of memoizing the results of previously matched rules for certain input locations to curb the effect of excessive backtracking. However, since "dumb" memoization comes with significant time and memory costs itself its effects on parsing performance heavily depend on the actual grammar, input and implementation details. In-depth testing of various _parboiled_ parsers has shown that the effects of memoization are rarely beneficial to bottom-line parsing speed in somewhat optimized, real-world grammars.
 
-One memoization option that _parboiled_ currently supports is the memoization of rule mismatches for consecutive applications of rule at the same input location. This memoization can be implemented with very little overhead and can help reduce the number of re-mismatches as reported by [[The ProfilingParseRunner]].
+One memoization option that _parboiled_ currently supports is the memoization of rule mismatches for consecutive applications of a rule at the same input location. This memoization can be implemented with very little overhead and can help reduce the number of re-mismatches as reported by [[The ProfilingParseRunner]].
 
 
 <!-- please do not remove the GA tracking snippet below -->
