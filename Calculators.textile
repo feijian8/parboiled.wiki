@@ -1,4 +1,4 @@
-The calculator examples live in the "org.parboiled.examples.calculators":http://github.com/sirthias/parboiled/tree/master/examples/org/parboiled/examples/calculators/ package and are a series of example parsers show-casing various _parboiled_ solution approaches around a simple calculator language. See the [[Examples]] page for instructions on how to easily run these examples on your machine.
+The calculator examples live in the "org.parboiled.examples.calculators":http://github.com/sirthias/parboiled/tree/bca1bc2445c72227886a6d02d623bbde835fcd03/examples/org/parboiled/examples/calculators/ package and are a series of example parsers show-casing various _parboiled_ solution approaches around a simple calculator language. See the [[Examples]] page for instructions on how to easily run these examples on your machine.
 
 The first one, the "CalculatorParser0":http://github.com/sirthias/parboiled/blob/master/examples/org/parboiled/examples/calculators/CalculatorParser0.java is a simple recognizer for the following basic grammar, without any parser actions:
 
