@@ -15,7 +15,7 @@ bc.. Rule RuleToDebug() {
 }
 
 boolean debug() {
-    return true; // set a breakpoint in this line to stop the parsing process at this point and begin manual tracing
+    return true; // set a breakpoint in this line
 }
 
 p. Sometimes it's enough to just inspect the current parsing "Context":http://sirthias.github.com/parboiled/api/org/parboiled/Context.html at a certain point, which is easy with this small addition:
