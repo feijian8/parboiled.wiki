@@ -101,4 +101,5 @@ For each of these annotations there is a corresponding marker method defined in 
 
 h4. @Packrat
 
-@Packrat will 
+@Packrat is an optimization that is planned but not yet implemented.
+A rule marked with @Packrat will never be matched twice at any particular input location. Rather, the first time that the rule is tried at an input location its outcome (mismatch or match with a particular parse subtree result) is stored and resupplied for all further match attempts. This can speed up grammar constructs where left-factoring is not an option due to some other constraints, like action design or semantic grammar structure.
