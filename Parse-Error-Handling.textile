@@ -20,12 +20,7 @@ The "ReportingParseRunner":http://sirthias.github.com/parboiled/api/org/parboile
 
 h4. The RecoveringParseRunner
 
-The "RecoveringParseRunner":http://sirthias.github.com/parboiled/api/org/parboiled/ReportingParseRunner.html is the most complex of the 4 standard ParseRunner implementations as it provides for automatic, intelligent recovery of most single character parse errors and makes sure that the complete input text is parsed
-
-
-
-A common requirement for example is that the parser should never stop parsing prematurely, i.e. before the complete input has been consumed. This can be important for example in the case that syntax highlighting is to be performed, which should cover a whole input file and not just the part up to the first parsing problem.
-
+The "RecoveringParseRunner":http://sirthias.github.com/parboiled/api/org/parboiled/ReportingParseRunner.html is the most complex of the 4 standard ParseRunner implementations as it provides for automatic, intelligent parse error recovery and enables the complete parsing of the input text even in the presence of parse errors.
 The strategy that _parboiled_ uses is similar (but somewhat superior) to the one employed by "ANTLR":http://www.antlr.org, which itself is based on the thoughts of many smart people having thought about parsers already a long time ago. Essentially, _parboiled_ tries to perform single-character deletion or insertion upon stumbling upon an unexpected input, if possible. If not, _parboiled_ consumes all illegal characters up to the point where the current character is a member of the _follower set_ and then exits the rule (see below for more details on this).
 
 
