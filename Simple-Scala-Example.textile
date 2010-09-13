@@ -18,8 +18,8 @@ bc.. class SimpleCalculator extends Parser {
   def Number = rule { oneOrMore("0" - "9") }
 }
 
-p. As you can see, the rule description from above translates directly into readable Scala code.
-The class defines your parser rules (yet without any actions), which can be used to parse actual input like this:
+p. As you can see, the rule description from above translates almost directly into readable Scala code.
+The class defines the parser rules (yet without any actions), which can be used to parse actual input like this:
 
 bc. (1) val input = "1+2"
 (2) val parser = new SimpleCalculator().withParseTreeBuilding()
