@@ -13,7 +13,7 @@ The _parboiled_ primitive rules are simple instance methods of the "BaseParser":
 
 The following grammar for example will match any string containing a number of 'a' characters followed by the same number of 'b' characters:
 
-bq. Expression ← a Expression* b
+bq. Expression ← 'a' Expression* 'b'
 
 The _parboiled_ parser for this language would look like this:
 
@@ -23,7 +23,7 @@ bc. class ABExpressionParser extends BaseParser<Object> {
     }
 }
 
-Your IDE might warn you that this method will create an infinite recursion. With normal Java code this would be the case, however, _parboiled_ will prevent infinite recursions by inserting caching code and proxy objects where required. You can therefore ignore the warning or disable the respective IDE inspection for the class. (Note that, by default, _parboiled_ will only instrument parameter-less rule creating methods with this functionality, if you define rule creating methods with parameters you will have to either apply the "@Cached":http://sirthias.github.com/parboiled/javadoc/org/parboiled/support/Cached.html annotation or prevent infinite recursions yourself). One requirement that results from this parser class instrumentation is that you must not create your parser object instance by directly calling its constructor. You have to use the "Parboiled.createParser":http://sirthias.github.com/parboiled/javadoc/org/parboiled/Parboiled.html#createParser(java.lang.Class,%20java.lang.Object...) method to construct your instance. You can, however, still make use of constructors with arbitrary parameters.
+Your IDE might warn you that this method will create an infinite recursion. With normal Java code this would be the case, however, _parboiled_ will prevent infinite recursions by inserting caching code and proxy objects where required. You can therefore ignore the warning or disable the respective IDE inspection for the class. (Note that, by default, _parboiled_ will only instrument parameter-less rule creating methods with this functionality, if you define rule creating methods with parameters you will have to either apply the "@Cached":http://sirthias.github.com/parboiled/javadoc/org/parboiled/annotations/Cached.html annotation or prevent infinite recursions yourself). One requirement that results from this parser class instrumentation is that you must not create your parser object instance by directly calling its constructor. You have to use the "Parboiled.createParser":http://sirthias.github.com/parboiled/javadoc/org/parboiled/Parboiled.html#createParser(java.lang.Class,%20java.lang.Object...) method to construct your instance. You can, however, still make use of constructors with arbitrary parameters.
 
 When you look at the signature of the primitive rule creation methods from the table above you will see that they take one or more Object arguments. These arguments can be one of the following:
 
