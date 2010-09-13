@@ -1,1 +1,3 @@
-Welcome to the parboiled wiki!
+<span style="color:lightsteelblue;font-size:72px;font-weight:bold">parboiled</span>
+
+*parboiled* is a Java 5+ library that provides a lightweight and easy-to-use, yet powerful and elegant "PEG":http://en.wikipedia.org/wiki/Parsing_expression_grammar (parsing expression grammar) parsing facility.
