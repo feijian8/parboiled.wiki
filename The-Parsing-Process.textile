@@ -4,7 +4,7 @@ Since _parboiled_ implements a recursive descent parser at any point during the 
 
 Among other things the Context stack is very useful for parser actions, that need to access parse tree nodes outside of their own sub tree or work with "Node":http://sirthias.github.com/parboiled/api/org/parboiled/Node.html values from their parent rules. As you have seen in the discussion of [[The Parse Tree]] actions mainly work with parse tree parts that lie beneath their own level. Sometimes though it is very handy to have access to the scopes of parent rules. This can easily be done by not using the current rules Context but the right parent Context, e.g. two levels up.
 
-Consider this rule from the [[Calculator3]] example:
+Consider this rule from the [[Calculator3]] example (formatted for better readability):
 
 bc. public Rule term() {
     return sequence(
