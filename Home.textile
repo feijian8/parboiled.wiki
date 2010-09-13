@@ -23,6 +23,8 @@ _parboiled_ is released under the "Apache License 2.0":http://en.wikipedia.org/w
 ** [[White Space Gobbling]]
 ** [[Parser Extension in Detail]]
 ** [[Parsing Performance Tuning]]
+** [[Parse-Tree-Less Parsing]]
+** [[Grammar Debugging]]
 ** [[Thread Safety]]
 * [[Examples]]
 ** [[ABC Grammar]]
