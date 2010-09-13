@@ -1,15 +1,15 @@
-In certain applications, where parsing performance is of the essence, you might want to increase the parsing speed of your grammar to the maximum possible with _parboileds_ parsing infrastructure.
-There are two basic approaches to optimizing parsing performance: Optimizing the parsing grammar itself and optimizing _parboileds_ "execution" of the grammar.
+In certain applications, where parsing performance is of the essence, you might want to increase the parsing speed of your grammar to the maximum possible with _parboileds_ parsing infrastructure. There are two basic approaches to optimizing parsing performance: Optimizing the parsing grammar itself and optimizing
+_parboileds_ "execution" of the grammar.
 
 h3. Optimizing the parsing grammar
 
-One good way of optimization performance is to think about how _parboileds_ recursive descent parser will match common input in your applications language and identify "problematic" areas.
+One good way of optimizing performance is to think about how _parboileds_ recursive descent parser will match common input in your applications language and identify "problematic" areas.
 
 h4. Left-Factoring
 
 Consider the following rule:
 
-bc. public Rule SomeRule() {
+bc. Rule SomeRule() {
     return FirstOf(
         Sequence(A(), X()),
         Sequence(A(), B(), Y()),
@@ -17,11 +17,10 @@ bc. public Rule SomeRule() {
     );
 }
 
-Even though this rule construct is perfectly legal it is not the most efficient for a recursive descent parser that does not perform match memoization (which _parboiled_ not yet supports).
-It order to successfully match the third alternative of the FirstOf rule in this example _parboiled_ will have to match the rule A three times and the rule B twice, since the first alternative will only fail after A has already been successfully matched and parboiled will have to backtrack to the input position before the A in order to try the second alternative (which in turn will only fail after A and B have been successfully matched).
+Even though this rule construct is perfectly legal it is not the most efficient for a recursive descent parser that does not perform match memoization (which _parboiled_ not yet supports). It order to successfully match the third alternative of the FirstOf rule in this example _parboiled_ will have to match the rule A three times and the rule B twice, since the first alternative will only fail after A has already been successfully matched and parboiled will have to backtrack to the input position before the A in order to try the second alternative (which in turn will only fail after A and B have been successfully matched).
 Rewriting the rule to this construct:
 
-bc. public Rule SomeRule() {
+bc. Rule SomeRule() {
     return Sequence(
         A(),
         FirstOf(
@@ -37,15 +36,14 @@ bc. public Rule SomeRule() {
     );
 }
 
-can speed up parsing performance considerably, especially if the third alternative is very common in the input and the rules A and B are rather complex. Of course, complete left-factoring in the way of this example is not always possible or convenient since it does require changing the rule structure in a way that might not conform to the semantic logic of the grammar or complicate action design.
-However, it is helpful to keep left-factoring in mind when designing a grammar, especially for the "costly" rules higher-up in your rule tree .
+can speed up parsing performance considerably, especially if the third alternative is very common in the input and the rules A and B are rather complex. Of course, complete left-factoring in the way of this example is not always possible or convenient since it does require changing the rule structure in a way that might not conform to the semantic logic of the grammar or complicate action design. However, it is helpful to keep left-factoring in mind when designing a grammar, especially for the "costly" rules higher-up in your rule tree .
 
 h4. Reordering of FirstOf-Alternatives
 
 When optimizing a grammar for parsing performance it is also helpful to look at the statistical properties of the expected parsing input, especially with regard to the probability of occurrence of certain FirstOf alternatives.
 Consider this simple example:
 
-bc. public Rule SomeRule() {
+bc. Rule SomeRule() {
     return FirstOf(
         A(),
         B(),
@@ -55,8 +53,7 @@ bc. public Rule SomeRule() {
 
 If you already know that alternative C is much more likely to match than alternatives A and B in most inputs you expect your parser to see you might want to reorder the alternatives to this:
 
-
-bc. public Rule SomeRule() {
+bc. Rule SomeRule() {
     return FirstOf(
         C(),
         A(),
@@ -64,46 +61,42 @@ bc. public Rule SomeRule() {
     );
 }
 
-This way _parboiled_ will always try alternative C first and spend less time with trying and failing with the other two alternatives.
-However, this optimization is only safe when the alternatives being reordered are completely independent. If, for example, A, B, and C are defined to match a 4, 2 or 1 digit number as follows
+This way _parboiled_ will always try alternative C first and spend less time with trying and failing with the other two alternatives. However, this optimization is only safe when the alternatives being reordered are completely independent. If, for example, A, B, and C are defined to match a 4, 2 or 1 digit number as follows
 
-bc.. public Rule A() {
+bc.. Rule A() {
     return Sequence(Digit(), Digit(), Digit(), Digit());
 }
 
-public Rule B() {
+Rule B() {
     return Sequence(Digit(), Digit());
 }
 
-public Rule C() {
+Rule C() {
     return Digit();
 }
 
-p. you cannot simply move C first. If you did C would always match and A and B would never match, since C is a prefix of A and B. 
+p. you cannot simply move C first. If you did C would always match and A and B would never match, since C is a prefix of A and B.
 
 
 h3. Optimizing grammar execution
 
 Apart from optimizing the grammar itself for increased parsing performance you can also tweak the way in which _parboiled_ matches the various rules of your grammar.
 
-h4. @SupressNode / @SuppressSubnodes / @SkipNode
+h4. Not building a parse-tree
 
-One very effective way of increasing parsing performance is to suppress the creation of all parse tree branches that are not required for parser actions and AST node creation. Since a full parse tree contains at least as many nodes as there are characters in the input text building this complete parse tree can consume a significant amount of time and memory. Reducing the size of the created parse tree by cutting away unused lower branches is therefore very much worthwhile for applications where parsing performance is essential.
+Since building a parse tree can be quite expensive (time- and memory-wise) it is better to not enable parse-tree building when parsing performance is important.
 
-_parboiled_ provides three annotations for controlling the suppression of parse tree node creation. These annotations can be used to decorate rule methods of your parser class and have the following semantics:
+h4. Profiling your grammar with the ProfilingParseRunner
 
-|_<. Annotation |_<. Semantic |
-| "@SuppressNode":http://sirthias.github.com/parboiled/api/org/parboiled/annotations/SuppressNode.html | Suppresses the creation of the parse tree node for the rule and all subrules |
-| "@SuppressSubnodes":http://sirthias.github.com/parboiled/api/org/parboiled/annotations/SuppressSubnodes.html | Suppresses the creation of parse tree nodes for all subrules of the rule |
-| "@SkipNode":http://sirthias.github.com/parboiled/api/org/parboiled/annotations/SkipNode.html | Suppresses the creation of the parse tree node for the rule. All subnodes are directly attached to the node of the parent rule. |
+Many times it is not that easy to completely foresee, how a large and possibly complicated parser digests common input. Profiling common scenarios with [[The ProfilingParseRunner]] can yield valueable insights into which areas of your grammar are particularly stressed and where grammar optimization might be most beneficial.
 
-For each of these annotations there is a corresponding marker method defined in the "Rule":http://sirthias.github.com/parboiled/api/org/parboiled/Rule.html interface that allows for marking an inner rule (i.e. one without its own rule method) with the corresponding node suppression mode.
+h4. @MemoMismatches
 
-h4. Parse-Tree-Less Parsing
+Currently _parboiled_ only features limited "packratting" support, which is the technique of memoizing the results of previously matched rules for certain input locations to curb the effect of excessive backtracking. However, since "dumb" memoization comes with significant time and memory costs itself its effects on parsing performance heavily depend on the actual grammar, input and implementation details. In-depth testing of various _parboiled_ parsers has shown that the effects of memoization are rarely beneficial to bottom-line parsing speed in real-world grammars.
 
-You can take the optimization outlined in the last section to the maximum by completely switching to [[Parse-Tree-Less Parsing]]. Typically the speed increase will be between fifty to several hundred percent over the same parser building a complete parse tree.
+One memoization option that _parboiled_ currently supports is the memoization of rule mismatches for consecutive applications of rule at the same input location. This memoization can be implemented with very little overhead and can help reduce the number of re-mismatches as reported by [[The ProfilingParseRunner]].
 
-h4. @Packrat
 
-@Packrat is an optimization that is planned but not yet implemented.
-A rule marked with @Packrat will never be matched twice at any particular input location. Rather, the first time that the rule is tried at an input location its outcome (mismatch or match with a particular parse subtree result) is stored and resupplied for all further match attempts. This can speed up grammar constructs where left-factoring is not an option due to some other constraints, like action design or semantic grammar structure.
+<!-- please do not remove the GA tracking snippet below -->
+<script type="text/javascript">var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));</script><script type="text/javascript">try { var pageTracker = _gat._getTracker("UA-11564948-1"); pageTracker._trackPageview();} catch(err) {}</script>
