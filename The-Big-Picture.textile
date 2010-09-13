@@ -1,16 +1,16 @@
 _parboiled_ provides a recursive descent "PEG":http://en.wikipedia.org/wiki/Parsing_expression_grammar parser implementation that operates on "PEG":http://en.wikipedia.org/wiki/Parsing_expression_grammar grammar rules you specify. Your grammar specification can include calls to parser actions which perform arbitrary logic at any given point during the parsing process, for example in order to augment input recognition with custom conditions or to construct an "Abstract Syntax Tree":http://en.wikipedia.org/wiki/Abstract_syntax_tree (AST).
 
-h4. Rules
+h3. Rules
 
 Grammar rules are specified by deriving a custom class from "BaseParser":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html, the required base class of all _parboiled_ parsers, and defining no-argument methods returning "Rule":http://sirthias.github.com/parboiled/api/org/parboiled/Rule.html instances. Your methods construct a rule instance from other rules, terminals, predefined primitives and actions (see [[Parser Rules]]).
 
-h4. Actions
+h3. Actions
 
 The main "BaseParser constructor":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#BaseParser(A) takes one argument, which is usually an instance of your custom class defining parser actions. There is no restriction on your parser action class except for it implementing the "Actions interface":http://sirthias.github.com/parboiled/api/org/parboiled/Actions.html.
 _parboiled_ allows you to directly "call" your methods from within the rule definition, which retains type safety and IDE effectiveness.
 Your action code has access to the current state of the parsing process (most importantly the parse tree nodes that have already been constructed) through the current "Context":http://sirthias.github.com/parboiled/api/org/parboiled/Context.html. Additionally actions can actively influence the matching process by returning an "ActionResult":http://sirthias.github.com/parboiled/api/org/parboiled/ActionResult.html.
 
-h4. The Parse Tree
+h3. The Parse Tree
 
 Given an arbitrary input string _parboiled_ "executes" your rule definition and constructs a _parse tree_, whose nodes correspond to the recognized rules. Each parse tree "Node":http://sirthias.github.com/parboiled/api/org/parboiled/Node.html contains the name of the rule it was constructed from, the matched input text (position) as well as an arbitrary payload object that your parse actions might have supplied. Often times these payload objects are used to hold AST nodes.
 Should the input be invalid (i.e. illegal according to the language defined by your grammar) _parboiled_ will try to recover by removing/inserting characters or resynchronizing. Illegal characters will be marked as illegal in the parse tree. _parboiled_ will never stop parsing prematurely, the generated parse tree always covers the complete input given. (see [[Parse Error Recovery]])
