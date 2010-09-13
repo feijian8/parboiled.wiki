@@ -53,3 +53,5 @@ bc. Rule A() {
         i.exitFrame() && action(i.get())
     );
 }
+
+In general these action variables allow for easy and readable rule and action code and offer a good way for keeping and working with temporary state independently of the parse tree node structures.
