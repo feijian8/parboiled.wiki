@@ -6,6 +6,7 @@ These are the main features _parboiled_ offers:
 ** No break in IDE support (syntax highlighting, code navigation, refactoring, etc.)
 # *Real-world ready*
 ** Full expressive power of "Parsing Expression Grammars":http://en.wikipedia.org/wiki/Parsing_expression_grammar
+** Very powerful and flexible support for [[Parser Actions]]
 ** State-of-the-art parse error recovery
 ** Meaningful parse error messages
 # *Very easy integration*
