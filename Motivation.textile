@@ -7,8 +7,7 @@ Here are some disadvantages of "old-school" parser generators (like "ANTLR":http
 * No built-in IDE support for grammar files (no syntax highlighting, no inline validation, no refactoring, no code navigation, etc.)
 * Special build steps required to run external parser generator
 * "Untouchable", generated java source files in your project which need to be kept in sync with the grammar specification
-* No strict separation of grammar rules and java action code, leading to growing intermixing between the two over time, which
-reduces grammar readability and impairs IDE effectiveness in interfacing java code (refactoring, validation, etc.)
+* No strict separation of grammar rules and java action code, leading to growing intermixing between the two over time, which reduces grammar readability and impairs IDE effectiveness in interfacing java code (refactoring, validation, etc.)
 * More complicated design and maintenance through divided parsing process in lexing (token generation) and token parsing phases
 * General footprint (the ANTLR distribution (generator + runtime) for example is greater than 1.8 MB in size)
 
