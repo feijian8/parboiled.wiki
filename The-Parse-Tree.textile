@@ -4,7 +4,8 @@ The parse tree created by _parboiled_ consists of immutable object instances sat
 
 One important thing to keep in mind is that parse tree nodes are *immutable*, i.e. once they have been constructed there is no way to change anything about them. In particular this means that their sub node structure and their value object reference cannot be altered. (Even though their value object, should it be mutable, might still accept changes.)
 One consequence is that the whole parse tree must be built bottom up, starting with the leaf nodes.
-In general, each rule that successfully matches creates a parse tree node that has the nodes created by the successfully matched sub rules as children. A rule that did not match creates no parse tree node. In that regard the parse tree can be thought of as "the record of matched rules". 
+In general, each rule that successfully matches creates a parse tree node that has the nodes created by the successfully matched sub rules as children. A rule that did not match creates no parse tree node. In that regard the parse tree can be thought of as "the record of matched rules".
+(Note that there is one exception to this: Rules marked with the "@Leaf":http://sirthias.github.com/parboiled/api/org/parboiled/support/Leaf.html annotation suppress the creation of parse tree nodes for all of their sub nodes, which can result in significant performance gains for large grammars and inputs.)
 
 h3. Action Expressions and the Parse Tree
 
