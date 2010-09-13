@@ -20,7 +20,7 @@ The "ReportingParseRunner":http://sirthias.github.com/parboiled/api/org/parboile
 
 h4. The RecoveringParseRunner
 
-The "RecoveringParseRunner":http://sirthias.github.com/parboiled/api/org/parboiled/ReportingParseRunner.html is the most complex of the 4 standard ParseRunner implementations as it provides for automatic, intelligent recovery of most single character parse errors and 
+The "RecoveringParseRunner":http://sirthias.github.com/parboiled/api/org/parboiled/ReportingParseRunner.html is the most complex of the 4 standard ParseRunner implementations as it provides for automatic, intelligent recovery of most single character parse errors and makes sure that the complete input text is  
 
 
 
