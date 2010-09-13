@@ -2,7 +2,7 @@ _parboiled_ provides a recursive descent "PEG":http://en.wikipedia.org/wiki/Pars
 
 h3. Rules
 
-Grammar rules are specified by deriving a custom class from "BaseParser":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html, the required base class of all _parboiled_ parsers, and defining no-argument methods returning "Rule":http://sirthias.github.com/parboiled/api/org/parboiled/Rule.html instances. Your methods construct a rule instance from other rules, terminals, predefined primitives and action expressions (see [[Parser Rules]]).
+Grammar rules are specified by deriving a custom class from "BaseParser":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html, the required base class of all _parboiled_ parsers, and defining methods returning "Rule":http://sirthias.github.com/parboiled/api/org/parboiled/Rule.html instances. Your methods construct a rule instance from other rules, terminals, predefined primitives and action expressions (see [[Parser Rules]]).
 
 h3. Action Expressions
 
