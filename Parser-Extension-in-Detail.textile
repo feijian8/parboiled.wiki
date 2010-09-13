@@ -2,53 +2,22 @@ When you call "Parboiled.createParser":http://sirthias.github.com/parboiled/api/
 In order to do that _parboiled_ creates a new, artifical subclass of your parser class that lives in the same package and has the name of your parser class suffixed with "$$parboiled".
 Because of this basic approach your parser class must not be private or final, since otherwise _parboiled_ would not be able to subclass it.
 
-The automatically created parser subclass contains method overrides for all methods returning "Rule":http://sirthias.github.com/parboiled/api/org/parboiled/Rule.html instances. These overrides might at some point delegate to their super methods (the original rule method you defined in your parser class) or they might completely rewrite their supers method body without actually calling it. The following table shows you which extensions require a complete method rewrite and which ones can be applied by wrapping a call to the super method.
+The automatically created parser subclass contains method overrides for all methods returning "Rule":http://sirthias.github.com/parboiled/api/org/parboiled/Rule.html instances. These overrides might at some point delegate to their super methods (the original rule method you defined in your parser class) or they might completely rewrite their supers method body without actually calling it.
 
-|_ Transformations requiring a method rewrite |_  Transformations delegating to the original rule method |
-| Action expression wrapping | @Label |
-| Capture generation | @SuppressNode |
-| | @SuppressSubnodes |
-| | @SkipNode |
+These rule methods extensions require a complete rewrite of the method body and therefore do not call their super method:
+* Action expression wrapping (see [[Action Expressions]])
+* Capture generation
 
-Depending on the actual transformations required an original rule method might simply be wrapped (i.e.
+These rule method extensions can be applied without a method rewrite and call the super method if the method does not also require a transformation listed above:
+* "@Label":http://sirthias.github.com/parboiled/api/org/parboiled/annotations/Label.html
+* "@Cached":http://sirthias.github.com/parboiled/api/org/parboiled/annotations/Cached.html
+* "@SuppressNode":http://sirthias.github.com/parboiled/api/org/parboiled/annotations/SuppressNode.html
+* "@SuppressSubnodes":http://sirthias.github.com/parboiled/api/org/parboiled/annotations/SuppressSubnodes.html
+* "@SkipNode":http://sirthias.github.com/parboiled/api/org/parboiled/annotations/SkipNode.html
 
+Normally you don't have to care about the question whether an extension requires a method rewrite or not. However, in debugging scenarios, where you want to set a breakpoint in a rule method in order to trace its execution, your breakpoint will not be hit if the rule method has been rewritten by _parboileds_ parser extension logic. So, for example, if you want to debug a rule method containing explicit or implicit action expressions you will have to temporarily convert these action expressions to explicit anonymous inner "Action":http://sirthias.github.com/parboiled/api/org/parboiled/Action.html classes in order to prevent _parboiled_ from completely rewriting the rule method.
 
-When _parboiled_ extends your parser class it internally separates the methods of your parser class into three groups:
-* "Rule":http://sirthias.github.com/parboiled/api/org/parboiled/Rule.html creating methods *without* parameters
-* "Rule":http://sirthias.github.com/parboiled/api/org/parboiled/Rule.html creating methods *with* parameters
-* Other methods not returning "Rule":http://sirthias.github.com/parboiled/api/org/parboiled/Rule.html objects
-
-h3. Rule Creating Methods without Parameters
-
-These methods form the classic "productions" of your parser grammar. _parboiled_ automatically instruments these methods with the following functionality before creating your parser instance:
-* Action expression wrapping as described in [[Action Expressions]]
-* Automatic "labeling":http://sirthias.github.com/parboiled/api/org/parboiled/Rule.html#label(java.lang.String) with the method name or the string value of an attached "@Label":http://sirthias.github.com/parboiled/api/org/parboiled/annotations/Label.html annotation
-* Automatic caching and proxy-generation, i.e. after the rule method has been called the first time all further calls will return the exact same instance without re-execution of the method body. If the method recurses into itself proper proxy objects will ensure expected behavior.
-
-Since _parboiled_ needs to These "regular" production methods have to adhere to a number of restrictions, namely
-* They cannot be private
-* They cannot be final
-* They cannot use local variables
-* They cannot write to fields of the parser class
-* They cannot read from private fields of the parser class
-* They cannot call private methods of the parser class
-* They cannot contain try/catch or try/final constructs
-
-You can lift these restrictions from a method by annotating it with the "@KeepAsIs":http://sirthias.github.com/parboiled/api/org/parboiled/support/KeepAsIs.html annotation. However, you will also loose the automatic instrumentation listed above.
-
-h3. Rule Creating Methods with Parameters
-
-In many cases these methods factor out helper constructs for rule creation and can contain arbitrary logic without any of the restrictions listed above for Rule creating methods without parameters. However, by default _parboiled_ does not instrument them with action expression wrapping, labeling or caching/proxying. You can instruct _parboiled_ to apply automatic labeling with an explicit "@Label":http://sirthias.github.com/parboiled/api/org/parboiled/support/Label.html annotation and caching/proxying with an explicit "@Cached":http://sirthias.github.com/parboiled/api/org/parboiled/support/Cached.html annotation on the method.
-*There is currently no way to have _parboiled_ provide for automatic action expression wrapping (as described in [[Action Expressions]]) in rule creating methods with parameters*.
-
-h3. Other methods not returning Rule objects
-
-All other methods not returning "Rule":http://sirthias.github.com/parboiled/api/org/parboiled/Rule.html objects are left untouched by _parboileds_ parser extension logic. In smaller parsers these often implement simple parser actions and can be directly used in rule methods, as long as they are not private.
-
-h3. *@Leaf*
-
-There is one other method annotation that _parboiled_ provides: "@Leaf":http://sirthias.github.com/parboiled/api/org/parboiled/support/Leaf.html. It can be used on rule creating methods with or without parameters and automatically marks the created rule "asLeaf":http://sirthias.github.com/parboiled/api/org/parboiled/Rule.html#asLeaf().
-Leaf rules prevent the creation of parse tree sub nodes underneath them and are used primarily in large grammars where parsing performance is of the essence. The suppressing of unused, deep level parse tree nodes can significantly increase parsing performance.
+All parser methods not returning "Rule":http://sirthias.github.com/parboiled/api/org/parboiled/Rule.html objects are left untouched by _parboileds_ parser extension logic. In smaller parsers these often implement simple parser actions and can be directly used in rule methods, as long as they are not private.
 
 <!-- please do not remove the GA tracking snippet below -->
 <script type="text/javascript">var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
