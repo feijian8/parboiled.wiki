@@ -12,6 +12,7 @@ These rule method extensions can be applied without a method rewrite and call th
 * "@SuppressNode":http://sirthias.github.com/parboiled/javadoc/org/parboiled/annotations/SuppressNode.html
 * "@SuppressSubnodes":http://sirthias.github.com/parboiled/javadoc/org/parboiled/annotations/SuppressSubnodes.html
 * "@SkipNode":http://sirthias.github.com/parboiled/javadoc/org/parboiled/annotations/SkipNode.html
+* "@MemoMismatches":http://sirthias.github.com/parboiled/javadoc/org/parboiled/annotations/MemoMismatches.html
 
 Normally you don't have to care about the question whether an extension requires a method rewrite or not. However, in debugging scenarios, where you want to set a breakpoint in a rule method in order to trace its execution, your breakpoint will not be hit if the rule method has been rewritten by _parboileds_ parser extension logic. So, for example, if you want to debug a rule method containing explicit or implicit action expressions you will have to temporarily convert these action expressions to explicit anonymous inner "Action":http://sirthias.github.com/parboiled/javadoc/org/parboiled/Action.html classes in order to prevent _parboiled_ from completely rewriting the rule method.
 
