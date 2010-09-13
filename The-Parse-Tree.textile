@@ -6,7 +6,7 @@ One important thing to keep in mind is that parse tree nodes are *immutable*, i.
 One consequence is that the whole parse tree must be built bottom up, starting with the leaf nodes.
 In general, each rule that successfully matches creates a parse tree node that has the nodes created by the successfully matched sub rules as children. A rule that did not match creates no parse tree node. In that regard the parse tree can be thought of as "the record of matched rules". 
 
-h4. Actions and the Parse Tree
+h3. Actions and the Parse Tree
 
 Any action call happens in the context of a rule. When an action is called the rule "calling it" has not yet completed its matching process. This is why an action can still prevent a rule from matching by returning "ActionResult.CANCEL_MATCH":http://sirthias.github.com/parboiled/api/org/parboiled/ActionResult.html#CANCEL_MATCH. However, since at the time of the action call, it is still unclear whether the rule calling the action will actually succeed (and create a parse tree node) or fail (and not create a parse tree node) the parse tree node for the rule will not yet be available to the action. The action only has access to the future sub nodes of the current rule, specifically the ones that correspond to sub rules that have already completed at the time of the action call.
 
