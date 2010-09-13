@@ -1,1 +1,27 @@
-Starting with version 0.9.7.0 _parboiled_ support 
+Often times a rule (method) contains several action expressions in various places of the rules substructure that all work together to create the rules end product, like for example a properly initialized AST node. In many cases it would thereby be helpful to have access to common temporary helper variables accessible by all actions of the rule.
+Consider the following rule example, which is part of the "pegdown Markdown parser":http://github.com/sirthias/pegdown/blob/master/src/org/pegdown/MarkDownParser.java:
+
+Rule Verbatim() {
+    StringVar text = new StringVar("");
+    StringVar temp = new StringVar("");
+    return Sequence(
+            OneOrMore(
+                    Sequence(
+                            ZeroOrMore(Sequence(BlankLine(), temp.append("\n"))),
+                            NonblankIndentedLine(), text.append(temp.getAndSet("")).append(prevValue().getText())
+                    )
+            ),
+            set(new AstNode(VERBATIM).withText(text.get()))
+    );
+}
+
+This rule parses a "verbatim" Markdown construct, which consists of one or more indented lines of text. The indented lines can be separated by completely blank lines, which should also be matched by the rule if they are followed by at least one more indented line.
+The job of the rule is to create an AST node object and initialize it with the matched text (without the line indentations).
+
+In order to be able to build this text argument to the AST node it is helpful to have access to a string variable that serves as a temporary container for the built string.
+In a normal Java method you would simply use a local variable for the job, however, since the rule method only contains a "declaration" of therule 
+
+
+Starting with version 0.9.7.0 _parboiled_ supports the use of "action variables" as modeled by the "Var":http://sirthias.github.com/parboiled/api/org/parboiled/support/Var.html class.
+
+When you 
