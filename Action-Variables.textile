@@ -1,17 +1,17 @@
 Often times a rule (method) contains several action expressions in various places of the rules substructure that all work together to create the rules end product, like for example a properly initialized AST node. In many cases it would thereby be helpful to have access to common temporary helper variables accessible by all actions of the rule.
 Consider the following rule example, which is part of the "pegdown Markdown parser":http://github.com/sirthias/pegdown/blob/master/src/org/pegdown/MarkDownParser.java:
 
-Rule Verbatim() {
+bc. Rule Verbatim() {
     StringVar text = new StringVar("");
     StringVar temp = new StringVar("");
     return Sequence(
-            OneOrMore(
-                    Sequence(
-                            ZeroOrMore(Sequence(BlankLine(), temp.append("\n"))),
-                            NonblankIndentedLine(), text.append(temp.getAndSet("")).append(prevValue().getText())
-                    )
-            ),
-            set(new AstNode(VERBATIM).withText(text.get()))
+        OneOrMore(
+            Sequence(
+                ZeroOrMore(Sequence(BlankLine(), temp.append("\n"))),
+                NonblankIndentedLine(), text.append(temp.getAndSet("")).append(prevValue().getText())
+            )
+        ),
+        set(new AstNode(VERBATIM).withText(text.get()))
     );
 }
 
