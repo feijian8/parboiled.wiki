@@ -9,9 +9,9 @@ A "PEG":http://en.wikipedia.org/wiki/Parsing_expression_grammar consists of an a
 | And-predicate | & _a_ | &a |
 | Not-predicate | ! _a_ | !a |
 
-As you can see the PEG primitives are directly mapped to _parboiled_ counterparts, which makes transscribing existing PEG grammars very easy. The _parboiled_ primitives are methods defined in the various "Rule":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Rule.html derivatives as well as the "Parser":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Parser.html trait.
+As you can see the PEG primitives are directly mapped to _parboiled_ counterparts, which makes transcribing existing PEG grammars very easy. The _parboiled_ primitives are methods defined in the various "Rule":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Rule.html derivatives as well as the "Parser":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Parser.html trait.
 
-Typically you define a custom parser class mixin in the "Parser":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Parser.html trait and defining rule methods. A rule method returns one of the various "Rule":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Rule.html implementations and mostly consists of a simple call to the method "rule" mixed in by the "Parser":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Parser.html trait. The function block passed as a parameter to the "rule" method contains the actual rule "specification".
+Typically you define a custom parser class mixing in the "Parser":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Parser.html trait and defining rule methods. A rule method returns one of the various "Rule":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Rule.html implementations and mostly consists of a simple call to the method "rule" mixed in by the "Parser":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Parser.html trait. The function block passed as a parameter to the "rule" method contains the actual rule defining code.
 
 The following grammar for example will match any string containing a number of 'a' characters followed by the same number of 'b' characters:
 
