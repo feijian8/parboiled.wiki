@@ -3,6 +3,8 @@ There are two basic approaches to optimizing parsing performance: Optimizing the
 
 h3. Optimizing the parsing grammar
 
+One good way of optimization performance is to think about how _parboileds_ recursive descent parser will match common input in your applications language and identify "problematic" areas.
+
 h4. Left-Factoring
 
 h4. Reordering of FirstOf-Alternatives
