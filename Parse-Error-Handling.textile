@@ -37,7 +37,7 @@ In case the recording run yielded an error location the RecoveringParseRunner ex
 h3. Keeping track of invalid input characters
 
 Before version 0.9.5.0 _parboiled_ created special parse tree nodes for illegal characters. This made parse tree navigation and node selection more difficult since you could not rely on a rigidly defined parse tree structure as error nodes could potentially appear anywhere in the parse tree.
-Starting with version 0.9.5.0 _parboiled_ does not create illegal character nodes anymore but rather relies completely on the list of parse errors to report illegal characters. Iterating over this list after a parse and looking at the errorLocation and errorCharCount properties of the "InvalidInputErrors":http://sirthias.github.com/parboiled/api/org/parboiled/errors gives you the complete information about which input characters were deemed illegal by the parser.
+Starting with version 0.9.5.0 _parboiled_ does not create illegal character nodes anymore but rather relies completely on the list of parse errors to report illegal characters. Iterating over this list after a parse and looking at the errorLocation and errorCharCount properties of the "InvalidInputErrors":http://sirthias.github.com/parboiled/api/org/parboiled/errors/InvalidInputError.html gives you the complete information about which input characters were deemed illegal by the parser.
 
 h3. Consequences for Action Design
 
