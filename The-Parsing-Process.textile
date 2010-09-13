@@ -10,14 +10,10 @@ bc. public Rule term() {
         return sequence(
                 factor(), SET(),
                 zeroOrMore(
-                        enforcedSequence(
+                        sequence(
                                 firstOf('*', '/'),
                                 factor(),
-                                UP(UP(SET(actions.createAst(
-                                        DOWN(DOWN(CHAR("firstOf"))),
-                                        VALUE(),
-                                        LAST_VALUE()
-                                ))))
+                                UP(UP(SET(actions.createAst(DOWN(DOWN(CHAR("firstOf"))), VALUE(), LAST_VALUE()))))
                         )
                 )
         );
