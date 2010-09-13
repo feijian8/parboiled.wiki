@@ -39,3 +39,64 @@ _parboiled_ offers many features other parser building tools like "ANTLR":http:/
 _parboiled_ was designed less for speed than for ease-of-use and manageability. Currently it does not support packrat parsing and "memoization":http://en.wikipedia.org/wiki/Memoization and therefore might exhibit exponential timing behavior in the (academic) worst case. However, as Roman R. Redziejowski has shown in a "paper from Feb. 2007":http://home.swipnet.se/redz/roman/papers/Parsing.pdf packrat parsing with its huge memory cost is often times overkill for practical languages, as most of these exhibit very little backtracking behavior in reality.
 
 h2. Examples please!
+
+To give you a feel for what grammar specification looks like with _parboiled_ consider the following classic "calculator" example, with these rules in a simple pseudo notation:
+
+bc. Expression: Term (('+' / '-') Term)*
+Term:       Factor (('*' / '/') Factor)*
+Factor:     Number / '(' Expression ')'
+Number:     [0-9]+
+
+The equivalent _parboiled_ representation, in plain, ready-to-compile Java code would look like this:
+
+bc.. public class CalculatorParser extends BaseParser<Integer, CalculatorActions> {
+
+    public CalculatorParser(CalculatorActions actions) {
+        super(actions);
+    }
+
+    public Rule inputLine() {
+        return enforcedSequence(
+                expression(),
+                eoi()
+        );
+    }
+
+    public Rule expression() {
+        return sequence(
+                term(),
+                zeroOrMore(enforcedSequence(firstOf('+', '-'), term())),
+                actions.compute(VALUE("term"), CHARS("z/e/firstOf"), VALUES("z/e/term"))
+        );
+    }
+
+    public Rule term() {
+        return sequence(
+                factor(),
+                zeroOrMore(enforcedSequence(firstOf('*', '/'), factor())),
+                actions.compute(VALUE("factor"), CHARS("z/e/firstOf"), VALUES("z/e/factor"))
+        );
+    }
+
+    public Rule factor() {
+        return firstOf(
+                number(),
+                parens()
+        );
+    }
+
+    public Rule parens() {
+        return enforcedSequence('(', expression(), ')');
+    }
+
+    public Rule number() {
+        return sequence(oneOrMore(digit()), SET(CONVERT_TO_INTEGER(LAST_TEXT())));
+    }
+
+    public Rule digit() {
+        return charRange('0', '9');
+    }
+
+}
+
+p. That's it!
