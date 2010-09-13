@@ -1,0 +1,14 @@
+In certain applications, where parsing performance is of the essence, you might want to increase the parsing speed of your grammar to the maximum possible with _parboileds_ parsing infrastructure.
+There are two basic approaches to optimizing parsing performance: Optimizing the parsing grammar itself and optimizing _parboileds_ "execution" of the grammar.
+
+h3. Optimizing the parsing grammar
+
+h4. Left-Factoring
+
+h4. Reordering of FirstOf-Alternatives
+
+h3. Optimizing grammar execution
+
+h4. @SupressNode / @SuppressSubnodes
+
+h4. @Packrat
