@@ -92,7 +92,7 @@ bc.. public class CalculatorParser extends BaseParser<Object, Actions<Object>> {
 
 }
 
-p. As you can see, the rules translate almost directly into readable Java code. The class defines your parser rules (yet without any actions), which you could directly run against any input like this
+p. As you can see, the rule description from above translates directly into readable Java code (which is formatted here fore readability not for minimization of line count). The class defines your parser rules (yet without any actions), which could be directly run against any input like this
 
 bc. String input = "1+2"
 CalculatorParser parser = Parboiled.createParser(CalculatorParser.class, null);
