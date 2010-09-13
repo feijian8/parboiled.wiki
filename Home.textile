@@ -25,6 +25,7 @@ _parboiled_ is a pure Java library that provides a lightweight and easy-to-use, 
 ** [[Calculator]]
 ** [[Calculator2]]
 ** [[Calculator3]]
+** [[Time Parser]]
 * [[Building parboiled]]
 * "Javadoc API documentation":http://sirthias.github.com/parboiled/api/
 * [[FAQ]]
