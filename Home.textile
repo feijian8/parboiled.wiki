@@ -6,7 +6,8 @@ _parboiled_ is a mixed Java/Scala library providing for lightweight and easy-to-
 &rarr; "parboiled 0.9.8 released":http://www.decodified.com/parboiled/2010/08/12/parboiled_0.9.8_released.html
 </p>
 
-*Documentation*
+h4. Documentation
+
 * [[Motivation]]
 * [[Features]]
 * [[RegEx vs. parboiled vs. Parser Generators]]
