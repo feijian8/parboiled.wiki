@@ -7,7 +7,7 @@ Grammar rules are specified by deriving a custom class from "BaseParser":http://
 h4. Actions
 
 The main "BaseParser constructor":http://sirthias.github.com/parboiled/api/org/parboiled/BaseParser.html#BaseParser(A) takes one argument, which is usually an instance of your custom class defining parser actions. There is no restriction on your parser action class except for it implementing the "Actions interface":http://sirthias.github.com/parboiled/api/org/parboiled/Actions.html.
-_parboiled_ allows you directly "call" your methods from within the rule definition, which retains type safety and IDE effectiveness.
+_parboiled_ allows you to directly "call" your methods from within the rule definition, which retains type safety and IDE effectiveness.
 
 h4. The Parse Tree
 
