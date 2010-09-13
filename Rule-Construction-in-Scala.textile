@@ -10,12 +10,11 @@ A "PEG":http://en.wikipedia.org/wiki/Parsing_expression_grammar consists of an a
 | Not-predicate | ! _a_ | !a |
 
 As you can see the PEG primitives are directly mapped to _parboiled_ counterparts, which makes transcribing existing PEG grammars very easy. The _parboiled_ primitives are methods defined in the various "Rule":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Rule.html derivatives as well as the "Parser":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Parser.html trait.
-
 Typically you define a custom parser class mixing in the "Parser":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Parser.html trait and defining rule methods. A rule method returns one of the various "Rule":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Rule.html implementations and mostly consists of a simple call to the method "rule" mixed in by the "Parser":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Parser.html trait. The function block passed as a parameter to the "rule" method contains the actual rule defining code.
 
-The following grammar for example will match any string containing a number of 'a' characters followed by the same number of 'b' characters:
+The following grammar example will match any string containing a number of 'a' characters followed by the same number of 'b' characters:
 
-bq. Expression ← a Expression* b
+bq. Expression ← 'a' Expression* 'b'
 
 The _parboiled for Scala_ parser for this language would look like this:
 
@@ -24,6 +23,7 @@ bc. class ABExpressionParser extends Parser {
 }
 
 At first this might look like resulting in an infinite recursion. However, the "rule" method prevents infinite recursions by inserting caching code and proxy objects where required.
+
 Additionally to the primitive methods listed in the table above the following primitives are also available.
 
 |_. Method/Field |_. Description |
