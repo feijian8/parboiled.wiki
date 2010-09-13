@@ -21,6 +21,7 @@ _parboiled_ is released under the "Apache License 2.0":http://en.wikipedia.org/w
 ** [[Parse Error Handling]]
 ** [[White Space Gobbling]]
 ** [[@Cached, @Leaf, @Label and @KeepAsIs]]
+** [[Thread Safety]]
 * [[Examples]]
 ** [[ABC Grammar]]
 ** [[Calculator]]
