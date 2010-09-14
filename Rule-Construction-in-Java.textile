@@ -48,8 +48,3 @@ Additionally to the primitive methods listed in the table above the following pr
 | "String":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#String(java.lang.String) (string) | Explicitly creates a rule matching a given string |
 
 Your parser also inherits a number of helper methods from the "BaseActions":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseActions.html class. These are used primarily within [[Parser Action Expressions]].
-
-
-<!-- please do not remove the GA tracking snippet below -->
-<script type="text/javascript">var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
-document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));</script><script type="text/javascript">try { var pageTracker = _gat._getTracker("UA-11564948-1"); pageTracker._trackPageview();} catch(err) {}</script>

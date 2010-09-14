@@ -37,8 +37,3 @@ The "ParseRunner":http://sirthias.github.com/parboiled/javadoc/org/parboiled/Par
 * "ReportingParseRunner":http://sirthias.github.com/parboiled/javadoc/org/parboiled/ReportingParseRunner.html, creates a proper "InvalidInputError":http://sirthias.github.com/parboiled/javadoc/org/parboiled/errors/InvalidInputError.html object for the first parse error in the input
 * "RecoveringParseRunner":http://sirthias.github.com/parboiled/javadoc/org/parboiled/RecoveringParseRunner.html, the most complex ParseRunner, reports all parse errors in the input and tries to intelligently recover from them (see [[Parse Error Handling]])
 * "ProfilingParseRunner":http://sirthias.github.com/parboiled/javadoc/org/parboiled/ProfilingParseRunner.html, a special ParseRunner producing detailed statistics about how your parser digested one or more inputs (see [[The ProfilingParseRunner]])
-
-
-<!-- please do not remove the GA tracking snippet below -->
-<script type="text/javascript">var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
-document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));</script><script type="text/javascript">try { var pageTracker = _gat._getTracker("UA-11564948-1"); pageTracker._trackPageview();} catch(err) {}</script>

@@ -9,8 +9,3 @@ Since the rule tree does not hold any state during rule execution it should be c
 h3. ParseRunners
 
 Similar to the parser itself the "ParseRunner":http://sirthias.github.com/parboiled/javadoc/org/parboiled/ParseRunner.html implementations provided by _parboiled_ are not threadsafe. This means that you should not use the same instance concurrently from multiple threads without synchronization. However, since ParseRunners are lightweight you can just create new instances for every parse (which is exactly what the static run(...) methods (like "ReportingParseRunner.run(...)":http://sirthias.github.com/parboiled/javadoc/org/parboiled/ReportingParseRunner.html#run(org.parboiled.Rule,%20java.lang.String)) do).
-
-
-<!-- please do not remove the GA tracking snippet below -->
-<script type="text/javascript">var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
-document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));</script><script type="text/javascript">try { var pageTracker = _gat._getTracker("UA-11564948-1"); pageTracker._trackPageview();} catch(err) {}</script>

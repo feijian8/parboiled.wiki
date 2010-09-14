@@ -12,8 +12,3 @@ You enable parse tree building by decorating your parser class with a "@BuildPar
 h3. Enabling Parse Tree Building in Scala
 
 _parboiled for Scalas_ "Parser":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Parser.html trait has a boolean flag called "buildParseTree" that needs to be set to _true_ before the root rule is being built in order to enable parse tree building. The easiest way to do this is to append ".withParseTreeBuilding()" to the constructor call of your _parboiled for Scala_ parser. Similar to _parboiled for Java_ you can then fine-tune the parse tree creation by passing one of the defined case objects derived from "Parser#RuleOption":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Parser$RuleOption.html to the "rule" call of your rule creation method.
-
-
-<!-- please do not remove the GA tracking snippet below -->
-<script type="text/javascript">var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
-document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));</script><script type="text/javascript">try { var pageTracker = _gat._getTracker("UA-11564948-1"); pageTracker._trackPageview();} catch(err) {}</script>

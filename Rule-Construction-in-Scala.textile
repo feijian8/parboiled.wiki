@@ -41,8 +41,3 @@ The "Parser":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/P
 Note that there is no implicit conversion from Char because _parboiled for Scala_ discourages the use of Char literals in parser rules. Since Scalas Predef object defines implicit conversions from Char to Int (and other primitive widenings from Char) some constructs like the char range operator '-' would not work on Chars. Since using strings is just as concise, allows for nice whitespace handling (see [[Handling Whitespace]]) and results in identical rule structures (one char strings are automatically converted to fast single char rules) there is no need to directly support Char literals in rule expressions.
 
 Additionally to the rule primitives listed in this section there are a couple more that are used to support [[Parser Actions in Scala]].
-
-
-<!-- please do not remove the GA tracking snippet below -->
-<script type="text/javascript">var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
-document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));</script><script type="text/javascript">try { var pageTracker = _gat._getTracker("UA-11564948-1"); pageTracker._trackPageview();} catch(err) {}</script>
