@@ -21,3 +21,4 @@ h4. Syntactic Predicates
 Test and TestNot rules never affect the value stack. _parboiled_ always resets the value stack back to a saved snapshot after a Test or TestNot rule has matched. You can therefore be sure that syntactic predicates will never "mess" with your value stack setup, even if they contain parser actions or reference other rules that do.
 
 
+

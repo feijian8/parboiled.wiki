@@ -48,3 +48,4 @@ Additionally to the primitive methods listed in the table above the following pr
 | "String":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#String(java.lang.String) (string) | Explicitly creates a rule matching a given string |
 
 Your parser also inherits a number of helper methods from the "BaseActions":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseActions.html class. These are used primarily within [[Parser Action Expressions]].
+

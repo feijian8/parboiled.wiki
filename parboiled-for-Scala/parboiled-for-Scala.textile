@@ -7,3 +7,4 @@ _parboiled_ for Scala uses the exact same parsing engine for rule execution as _
 * Increased type safety by hiding the parser value stack behind further abstractions (largely enabled by Scalas type inference)
 * Faster initial rule building (no expensive parser extension step)
 * Somewhat smaller library size (since parser extension logic is not required)
+

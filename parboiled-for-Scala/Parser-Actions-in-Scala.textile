@@ -56,3 +56,4 @@ These two implicits allow you to use functions taking a "Context":http://sirthia
 The current parsing "Context":http://sirthias.github.com/parboiled/javadoc/org/parboiled/Context.html gives these general actions full access to the state of the parser (similar to the actions in _parboiled for Java_). They could even manipulate the parsers value stack by directly accessing the instance returned by the contexts "getValueStack":http://sirthias.github.com/parboiled/javadoc/org/parboiled/Context.html#getValueStack() method. However, doing so is normally not recommended since this would circumvent the Scala compilers ability to validate the parsers value stack operations for consistency.
 
 For understanding how all these different action types work together to enable a concise and statically type-checked rule design take a look at the [[JSON Parser]] example.
+

@@ -31,3 +31,4 @@ Line 3 uses the "ReportingParseRunner":http://sirthias.github.com/parboiled/scal
 A quick way for understanding how your parser digested the input is to print the created parse tree with "ParseTreeUtils.printNodeTree(...)":http://sirthias.github.com/parboiled/javadoc/org/parboiled/support/ParseTreeUtils.html#printNodeTree(org.parboiled.support.ParsingResult) as shown in line 4 and 5.
 
 In general _parboiled for Scala_ was designed to make your rule specification as clean and readable as possible under the constraints of the Scala syntax. For more examples (including actions, AST construction, etc.) please see the [[Scala Examples]].
+

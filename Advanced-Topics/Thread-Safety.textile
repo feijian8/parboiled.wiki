@@ -9,3 +9,4 @@ Since the rule tree does not hold any state during rule execution it should be c
 h3. ParseRunners
 
 Similar to the parser itself the "ParseRunner":http://sirthias.github.com/parboiled/javadoc/org/parboiled/ParseRunner.html implementations provided by _parboiled_ are not threadsafe. This means that you should not use the same instance concurrently from multiple threads without synchronization. However, since ParseRunners are lightweight you can just create new instances for every parse (which is exactly what the static run(...) methods (like "ReportingParseRunner.run(...)":http://sirthias.github.com/parboiled/javadoc/org/parboiled/ReportingParseRunner.html#run(org.parboiled.Rule,%20java.lang.String)) do).
+

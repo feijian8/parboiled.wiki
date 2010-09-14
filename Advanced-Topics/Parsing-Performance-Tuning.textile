@@ -96,3 +96,4 @@ h4. @MemoMismatches
 Currently _parboiled_ only features limited "packratting" support, which is the technique of memoizing the results of previously matched rules for certain input locations to curb the effect of excessive backtracking. However, since "dumb" memoization comes with significant time and memory costs itself its effects on parsing performance heavily depend on the actual grammar, input and implementation details. In-depth testing of various _parboiled_ parsers has shown that the effects of memoization are rarely beneficial to bottom-line parsing speed in somewhat optimized, real-world grammars.
 
 One memoization option that _parboiled_ currently supports is the memoization of rule mismatches for consecutive applications of a rule at the same input location. This memoization can be implemented with very little overhead and can help reduce the number of re-mismatches as reported by [[The ProfilingParseRunner]].
+

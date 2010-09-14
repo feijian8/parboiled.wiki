@@ -9,3 +9,4 @@ However there are a few things to remember when you use this solution:
 
 # All input text matched for rules containing "whitespace-enabled" string literals will now also have an unknown number of white space in their matched input texts, which can in some cases throw off parser action methods expecting otherwise.
 # "CharRange":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#CharRange(char,%20char) rules and "FirstOf":http://sirthias.github.com/parboiled/javadoc/org/parboiled/BaseParser.html#FirstOf(java.lang.String) (String) are not affected by this solution, i.e. for them you still have to "manually" take care of matching trailing white space.
+
