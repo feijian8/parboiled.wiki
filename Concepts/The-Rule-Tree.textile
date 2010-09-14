@@ -9,7 +9,7 @@ d ← 'd' c?
 
 When you turn this grammar into a graph just showing rules as nodes and rule references as directed edges this grammar can be represented by the following structure:
 
-!http://sirthias.github.com/parboiled/images/rule_graph.png!
+[[/_images/rule_graph.png]]
 
 As you can see this graph has a cycle and node _d_ has two parents, which is why this graph is not a tree but just a plain _directed graph_. Most "real-world" grammars however are in large parts very tree-like, with a pretty clear hierarchy of rules referencing sub rules. Although loop-backs (recursions) are not exactly rare their number is small compared with "regular", hierarchical references.
 Because of this (and the fact that to many people trees are a more common mental picture) you might choose to think of the rule graph as a rule "tree" with two potential exceptions: multi-parent nodes and loop-backs.
