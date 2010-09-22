@@ -5,8 +5,8 @@ _parboiled_ is a mixed Java/Scala library providing for lightweight and easy-to-
 
 h2. Latest Blog Posts
 
-→ "parboiled for Scala":http://www.decodified.com/parboiled_/2010/08/16/parboiled_for_scala.html
-→ "parboiled 0.9.8 released":http://www.decodified.com/parboiled_/2010/08/12/parboiled_0.9.8_released.html
+→ "parboiled for Scala":http://www.decodified.com/parboiled_/2010/08/16/parboiled-for-scala.html
+→ "parboiled 0.9.8 released":http://www.decodified.com/parboiled_/2010/08/12/parboiled-0.9.8-released.html
 
 
 h2. Support, Feedback, General Discussion
