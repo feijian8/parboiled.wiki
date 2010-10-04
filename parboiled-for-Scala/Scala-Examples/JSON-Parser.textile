@@ -4,7 +4,7 @@ It builds an AST representation of the parsed JSON source and exercises many of 
 The three contained Scala classes contain the following parser versions:
 
 |_<. Class  |_<. Parser |
-| JsonParser0 | Basic recognizer grammar without any actions |
-| JsonParser1 | Full JSON parser with actions building an AST |
-| JsonParser2 | Same as JsonParser1 but with most types being made explicit (rather than inferred), worth a look if JsonParser1 is unclear |
+| "JsonParser0":http://github.com/sirthias/parboiled/blob/master/src/examples/scala/org/parboiled/examples/json/JsonParser0.scala | Basic recognizer grammar without any actions |
+| "JsonParser1":http://github.com/sirthias/parboiled/blob/master/src/examples/scala/org/parboiled/examples/json/JsonParser1.scala | Full JSON parser with actions building an AST |
+| "JsonParser2":http://github.com/sirthias/parboiled/blob/master/src/examples/scala/org/parboiled/examples/json/JsonParser2.scala | Same as JsonParser1 but with most types being made explicit (rather than inferred), worth a look if JsonParser1 is unclear |
 

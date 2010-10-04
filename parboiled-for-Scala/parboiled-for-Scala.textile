@@ -5,6 +5,7 @@ _parboiled_ for Scala uses the exact same parsing engine for rule execution as _
 
 * More concise rule building DSL (making use of Scalas higher expressiveness)
 * Increased type safety by hiding the parser value stack behind further abstractions (largely enabled by Scalas type inference)
+* Higher-level rule constructors (like "nTimes and automatically list building oneOrMores/zeroOrMores":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/Parser.html)
 * Faster initial rule building (no expensive parser extension step)
-* Somewhat smaller library size (since parser extension logic is not required)
 
+In order to use _parboiled for Scala_ you should @import org.parboiled.scala._@, which properly brings all main types and implicit conversions in scope.

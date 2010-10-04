@@ -10,4 +10,3 @@ Parents ← '(' expression ')'
 Digit ← [0-9]
 
 The "SimpleCalculator1":http://github.com/sirthias/parboiled/blob/master/src/examples/scala/org/parboiled/examples/calculators/SimpleCalculator1.scala examples adds parser actions that perform the actual calculations directly on the parsers value stack, without first creating an AST for the expression.
-catch(err) {}</script>

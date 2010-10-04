@@ -50,10 +50,11 @@ h2. Documentation
 * Advanced Topics
 ** [[Handling Whitespace]]
 ** [[Parsing Performance Tuning]]
+** [[Indentation Based Grammars]]
 ** [[The ProfilingParseRunner]]
 ** [[Grammar and Parser Debugging]]
 ** [[Thread Safety]]
 * [[Building parboiled]]
-* "Javadoc API documentation":http://sirthias.github.com/parboiled/javadoc/
-* "Scaladoc API documentation":http://sirthias.github.com/parboiled/scaladoc/
+* "Javadoc API documentation":http://www.decodified.com/parboiled/javadoc/
+* "Scaladoc API documentation":http://www.decodified.com/parboiled/scaladoc/
 * "Change Log":http://github.com/sirthias/parboiled/blob/master/CHANGELOG

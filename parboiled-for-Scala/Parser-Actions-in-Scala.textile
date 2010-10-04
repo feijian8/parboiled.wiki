@@ -2,58 +2,60 @@ In _parboiled for Java_ you specify parser actions as boolean expressions, which
 
 In _parboiled for Scala_ Scalas type inference capabilities make it feasible to support a higher level of abstraction with regard to parser actions than their counterparts in _parboiled for Java_. In _parboiled for Scala_ parser actions do not directly operate on the value stack but are specified as functions. As such they are not simply opaque blocks of code but have a clearly defined type.
 
-Depending on what parser actions are contained within a rule the actual class type of the rule changes. A rule without any effect on the parser value stack has the type "Rule0":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Rule0.html. A rule that results in one more value object of type A being pushed onto the parser value stack has type "Rule1[A]":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Rule1.html. A rule that results in two more value object of type A and B being pushed onto the parser value stack has type "Rule2[A,B]":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Rule2.html. A rule that results in one value object of type A being popped off the stack has type "PopRule1[Z]":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/PopRule1.html.
-Currently there are a total of 17 different concrete rule types defined underneath the common, abstract super type "Rule":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Rule.html.
+Depending on what parser actions are contained within a rule the actual class type of the rule changes. A rule without any effect on the parser value stack has the type "Rule0":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/rules/Rule0.html. A rule that results in one more value object of type A being pushed onto the parser value stack has type "Rule1[A]":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/rules/Rule1.html. A rule that results in two more value object of type A and B being pushed onto the parser value stack has type "Rule2[A,B]":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/rules/Rule2.html. A rule that results in one value object of type A being popped off the stack has type "PopRule1[Z]":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/rules/PopRule1.html.
+Currently there are a total of 15 different concrete rule types defined underneath the common, abstract super type "Rule":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/rules/Rule.html.
 
 This somewhat elaborate class structure allows _parboiled for Scala_ to encode in the type of the rule how exactly the rule affects the parsers value stack and make sure that all the parser actions properly work together to produce the parsers end result value. Note that this does not impose any restrictions on the type of your value objects!
 
 There are three different ways for your parser actions, i.e. action functions, to be linked into the rule structure:
-# The '~>' operator
-# The '~~>' operator
+# The action operators
+# The push, test and run methods
 # Stand-alone actions
 
-h3. The '~>' Operator
+h3. The Action Operators
 
-The '~>' operator is the way in which parser actions commonly receive matched input text. Its parameter is a function of type (String ⇒ R). The operator internally creates a new action rule that, when run, passes the input text matched by the immediately preceding peer rule as an argument to the given function and pushes the functions result value onto the parsers value stack. The type of the action and its result value is encoded in the return type of the operator.
-The '~>' operator defined in "Rule0":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Rule0.html returns a "Rule1":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Rule1.html, the one in "Rule1":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Rule1.html returns a "Rule2":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Rule2.html and so on.
+_parboiled for Scala_ defines 9 different action operators. All of these link an action function into the grammars rule structure but differ in the type and semantics of their action function arguments. The following table gives an overview:
 
-h3. The '~~>' Operator
+|_. |\3_. Action Argument(s) |
+|_. Action Result |_. String | Value Object pop | Value Object peek |
+| Value Object | ~> | ~~> | ~~~> |
+| Boolean | ~? | ~~? | ~~~? |
+| Unit | ~% | ~~% | ~~~% |
 
-The '~~>' operator is the way in which parser actions commonly transform previously created, "lower-order" value objects into "higher-order" ones. The operator exists in several overloads that take as parameter a function that transforms the top _n_ objects off the top of the value stack into one higher-order object.
-The operator internally creates a new action rule that, when run, pops the _n_ top object off the stack, feeds them to the given function and pushes the functions result value back onto the stack. As such it is a "reduction operator" that reduces _n_ stack elements down to one new one.
-The type of the action and its result value is encoded in the return type of the operator, which differs depending on the type of the rule it is called on as well as the type of function it receives as parameter.
+The operators beginning with a single '~' character are the way in which parser actions commonly receive matched input text. Their parameter is a function of type (String ⇒ ...). The operator internally creates a new action rule that, when run, passes the input text matched by the immediately preceding peer rule as an argument to the given function.
+The operators beginning with either "~~" or "~~~" take one or more value objects as arguments. They differ in whether their argument objects are popped off the stack or merely looked up without removal (peeked).
+
+The operators ending with a '>' character create one new value object, which is pushed onto the parsers value stack after their action function has run. The type of these actions result value is encoded in the return type of the operator. The operators ending with a '?' character take a function returning a Boolean, which act as semantic predicates. If their action function returns false they stop the evaluation of the current rule sequence as unmatched and force the parser to backtrack and find other matching alternatives.
+Finally the operators ending with a '%' character allow you run arbitrary logic without any direct influence on the parsing process. Their action functions return Unit and are simply run whenever the parser "comes across them" during a parsing run.
+
+h3. The push, test and run methods
+
+The action operators discussed in the previous section all allow your actions to "link into" the current parsing process by taking either the matched input text or produced value stack elements as parameters. Sometimes, however, your actions do not need any input since their position in the rule structure is all the context they need. In these cases you can use the "push", "test" and "run" methods provided by the "Parser":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/Parser.html trait to achieve the same results as the "...>", "...?" and "...%" operators (respectively) discussed in the previous section.
+
+The action rules created by these methods can be chained into the rule structure like any other rule. As an example here is one basic rule from the "JsonParser1":http://github.com/sirthias/parboiled/blob/master/src/examples/scala/org/parboiled/examples/json/JsonParser1.scala example:
+
+bc. def JsonTrue = rule { "true " ~ push(True) }
 
 h3. Stand-alone Actions
 
-Stand-alone actions are functions that are wrapped by different wrapper methods mixed in by the "Parser":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Parser.html trait. These wrapper methods create stand-alone action rules, which can be directly chained into sequences with the '~' operator or used in other rule constructs (like optional(...) or zeroOrMore(...) primitives).
-
-The following table lists all wrapper methods along with their semantics:
+As a last option you can specify parser actions as "Stand-alone Actions". Stand-alone actions are functions directly taking a "Context":http://www.decodified.com/parboiled/javadoc/org/parboiled/Context.html object as parameter. They can be used just like normal rules since the "Parser":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/Parser.html trait provides the following two implicit conversions:
 
 |_<. Method  |_<. Semantics |
-| run(f: ⇒ Unit) | Most simple action taking no parameter and returning nothing |
-| run(f: (String) ⇒ Unit) | Simple action taking the input text matched by the immediately preceding rule as a parameter |
-| test(f: ⇒ Boolean) | Semantic predicate without parameter |
-| test(f: (String) ⇒ Boolean) | Semantic predicate taking the input text matched by the immediately preceding rule as a parameter |
-| push[A](f: ⇒ A) | Action generating one value to push onto the value stack |
-| push[A, B](a: ⇒ A, b: ⇒ B) | Action generating two values to push onto the value stack |
-| push[A, B, C](a: ⇒ A, b: ⇒ B, c: ⇒ C) | Action generating three values to push onto the value stack |
-| pop[Z](f: (Z) ⇒ Unit) | Action consuming the top element off the value stack |
-| pop[Y, Z](f: (Y, Z) ⇒ Unit) | Action consuming the top two elements off the value stack |
-| pop[X, Y, Z](f: (X, Y, Z) ⇒ Unit) | Action consuming the top three elements off the value stack |
-| pop1() | Action dropping the top element off the value stack |
-| pop2() | Action dropping the top two elements off the value stack |
-| pop3() | Action dropping the top three elements off the value stack |
+| toRunAction(f: (Context[Any]) ⇒ Unit): Rule0 | General non-predicate action |
+| toTestAction(f: (Context[Any]) ⇒ Boolean): Rule0 | General semantic predicate action |
 
-The rules created by the two "run" and the two "test" methods do not affect the value stack and as such do not change the rule type of the sequence they are chained into. The other wrappers create rules that operate on the value stack and as such alter the rule type of their containing sequence.
+The current parsing "Context":http://www.decodified.com/parboiled/javadoc/org/parboiled/Context.html gives these general actions full access to the state of the parser (similar to the actions in _parboiled for Java_). They could even manipulate the parsers value stack by directly accessing the instance returned by the contexts "getValueStack":http://www.decodified.com/parboiled/javadoc/org/parboiled/Context.html#getValueStack() method. However, doing so is normally not recommended since this would circumvent the Scala compilers ability to validate the parsers value stack operations for consistency.
 
-Additionally the "Parser":http://sirthias.github.com/parboiled/scaladoc/org/parboiled/scala/Parser.html trait provides the following two implicit conversions:
+h3. "withContext" Actions
 
-|_<. Method  |_<. Semantics |
-| toRunAction(f: (Context[Any]) ⇒ Unit) | General non-predicate action |
-| toTestAction(f: (Context[Any]) ⇒ Boolean) | General semantic predicate action |
+As another convenience tool the parser trait provides a number of "withContext" methods that you can use to wrap an action function before passing it to an action operator. The "withContext" methods allow your action function to receive, in addition to their "regular" parameters, the current parsing "Context":http://www.decodified.com/parboiled/javadoc/org/parboiled/Context.html.
 
-These two implicits allow you to use functions taking a "Context":http://sirthias.github.com/parboiled/javadoc/org/parboiled/Context.html and returning either Unit or a Boolean directly as parser rules.
-The current parsing "Context":http://sirthias.github.com/parboiled/javadoc/org/parboiled/Context.html gives these general actions full access to the state of the parser (similar to the actions in _parboiled for Java_). They could even manipulate the parsers value stack by directly accessing the instance returned by the contexts "getValueStack":http://sirthias.github.com/parboiled/javadoc/org/parboiled/Context.html#getValueStack() method. However, doing so is normally not recommended since this would circumvent the Scala compilers ability to validate the parsers value stack operations for consistency.
+For example there is a "withContext" method with a signature similar to the following:
 
-For understanding how all these different action types work together to enable a concise and statically type-checked rule design take a look at the [[JSON Parser]] example.
+bc. def withContext[A, B, R](f: (A, B, Context[_]) => R): ((A, B) => R)
+
+So, an action function wrapped with this method will appear to the outside like a function that, for example, pops two value objects of the stack and produces one new one. However, internally your action can also receive an instance of the current Context, which allows it, for example, to take a look at the current input position with its line number.
+
+
+For understanding how these different action types work together to enable a concise and statically type-checked rule design take a look at the [[JSON Parser]] example.
 
