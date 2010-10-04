@@ -1,5 +1,4 @@
-Sometimes a DSL provides for block scoping by indentation levels (something also know as the "off-side rule":http://en.wikipedia.org/wiki/Off-side_rule). Languages exhibiting this behavior are, for example, "Python":http://en.wikipedia.org/wiki/Python_%28programming_language%29 or "YAML":http://en.wikipedia.org/wiki/YAML.
-These languages are classic examples of the "non-context free" kind and generally require some custom logic input preprocessing in order to simplify parser grammar design. Traditionally this job is left to the "lexer":http://en.wikipedia.org/wiki/Lexical_analysis but since PEGs (and therefore _parboiled__) are lexer-less another solution is needed.
+Sometimes a DSL provides for block scoping by indentation levels (something also know as the "off-side rule":http://en.wikipedia.org/wiki/Off-side_rule). Languages exhibiting this behavior are, for example, "Python":http://en.wikipedia.org/wiki/Python_%28programming_language%29 or "YAML":http://en.wikipedia.org/wiki/YAML. These languages are classic examples of the "non-context free" kind and generally require some custom logic input preprocessing in order to simplify parser grammar design. Traditionally this job is left to the "lexer":http://en.wikipedia.org/wiki/Lexical_analysis but since PEGs (and therefore _parboiled__) are lexer-less another solution is needed.
 It would of course be possible to provide for an input preprocessor that is completely separate from _parboileds_ parsing engine. However, this level of indirection would greatly complicate error reporting, since users still expect to receive error messages for their *original* input text and not some intermediate representation.
 
 Starting with release 0.9.9 _parboiled_ provides for a dedicated "InputBuffer":http://www.decodified.com/parboiled/javadoc/org/parboiled/buffers/InputBuffer.html implementation that takes care of the required indentation preprocessing while maintaining full original input transparency for error messages and recovery. You can use it by passing a newly created "IndendDedentInputBuffer":http://www.decodified.com/parboiled/javadoc/org/parboiled/buffers/IndentDedentInputBuffer.html instance to the ParseRunner of your choice (Java) or call the "transformIndents" method on the (probably implicitly) created "Input":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/Input.html instance.
@@ -30,17 +29,17 @@ bc. level 1
 and back to 1
  another level 2 again
 
-will be turned into the following (the arrows indicating the special, unprintable INDENT and DEDENT characters)
+will be turned into the following (the brackets indicating the special, unprintable INDENT and DEDENT characters)
 
 bc. level 1
-→level 2
+>level 2
 still level 2
-→level 3
+>level 3
 also 3
-←2 again
-→another 3
-←←and back to 1
-→another level 2 again
-←
+<2 again
+>another 3
+<<and back to 1
+>another level 2 again
+<
 
 With the line indentation transformed in the described fashion grammar specification becomes much simpler since INDENTs and DEDENTs can now be matched just like brace pairs in other languages.
