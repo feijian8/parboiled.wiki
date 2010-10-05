@@ -7,7 +7,9 @@ Number ←     [0-9]+
 
 A _parboiled_ parser definition, complete and in ready-to-compile Scala code would look like this:
 
-bc.. class SimpleCalculator extends Parser {
+bc.. import org.parboiled.scala._
+
+class SimpleCalculator extends Parser {
 
   def Expression: Rule0 = rule { Term ~ zeroOrMore(anyOf("+-") ~ Term) }
 

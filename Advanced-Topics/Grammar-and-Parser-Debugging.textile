@@ -28,6 +28,19 @@ val runner = TracingParseRunner(parser.InputLine).filter(
 )
 ...
 
+The resulting tracing would look something like this (matching the Java example from above):
+
+bc. InputLine/Expression/Term/Factor/Number/Digits, matched, cursor at 1:2 after "2"
+..(4)../Number/Number_Action1, matched, cursor at 1:2 after "2"
+..(4)../Number, matched, cursor at 1:2 after "2"
+..(2)../Term/ZeroOrMore/FirstOf/Sequence/Factor/Number/Digits, failed, cursor at 1:3 after "2*"
+..(7)../Number, failed, cursor at 1:3 after "2*"
+..(6)../Factor/Parens/'(', matched, cursor at 1:4 after "2*("
+..(7)../Parens/Expression/Term/Factor/Number/Digits, matched, cursor at 1:5 after "2*(4"
+..(11)../Number/Number_Action1, matched, cursor at 1:5 after "2*(4"
+..(11)../Number, matched, cursor at 1:5 after "2*(4"
+...
+
 h3. The Parse Tree
 
 If your parser is actually matching something but you don't know why its happening in one way instead of an expected other way you should probably switch on parse tree building (see [[The Parse Tree]]) and print the parse tree with "printNodeTree":http://www.decodified.com/parboiled/javadoc/org/parboiled/support/ParseTreeUtils.html#printNodeTree(org.parboiled.support.ParsingResult). If your tree is too verbose to be easily readable you can switch off uninteresting branches with "@SuppressNode":http://www.decodified.com/parboiled/javadoc/org/parboiled/annotations/SuppressNode.html and/or "@SuppressSubnodes":http://www.decodified.com/parboiled/javadoc/org/parboiled/annotations/SuppressSubnodes.html annotations (or the respective RuleOption case object in your Scala parser).
