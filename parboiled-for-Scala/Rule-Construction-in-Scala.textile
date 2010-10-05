@@ -10,7 +10,7 @@ A "PEG":http://en.wikipedia.org/wiki/Parsing_expression_grammar consists of an a
 | Not-predicate | ! _a_ | !a |
 
 As you can see the PEG primitives are directly mapped to _parboiled_ counterparts, which makes transcribing existing PEG grammars very easy. The _parboiled_ primitives are methods defined in the various "Rule":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/rules/Rule.html derivatives as well as the "Parser":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/Parser.html trait.
-Typically you @import org.parboiled.scala._@, define a custom parser class mixing in the "Parser":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/Parser.html trait and defining rule methods. A rule method returns one of the various "Rule":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/rules/Rule.html implementations and mostly consists of a simple call to the method "rule" mixed in by the "Parser":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/Parser.html trait. The function block passed as a parameter to the "rule" method contains the actual rule defining code.
+Typically you @import org.parboiled.scala._@ and define a custom parser class mixing in the "Parser":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/Parser.html trait and defining rule methods. A rule method returns one of the various "Rule":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/rules/Rule.html implementations and mostly consists of a simple call to the method "rule" mixed in by the "Parser":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/Parser.html trait. The function block passed as a parameter to the "rule" method contains the actual rule defining code.
 
 The following grammar example will match any string containing a number of 'a' characters followed by the same number of 'b' characters:
 
@@ -28,7 +28,7 @@ Additionally to the primitive methods listed in the table above the following pr
 
 |_. Method/Field |_. Description |
 | ANY | Matches any single character except "EOI":http://www.decodified.com/parboiled/javadoc/org/parboiled/support/Chars.html#EOI |
-| NOTHING | Matches nothing, fails always |
+| NOTHING | Matches nothing, always fails |
 | EMPTY | Matches nothing, always succeeds |
 | EOI | Matches the special "EOI":http://www.decodified.com/parboiled/javadoc/org/parboiled/support/Chars.html#EOI character |
 | ch(Char) | Explicitly creates a rule matching one single character |

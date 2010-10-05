@@ -38,7 +38,7 @@ Additionally to the primitive methods listed in the table above the following pr
 
 |_. Method/Field |_. Description |
 | "ANY":http://www.decodified.com/parboiled/javadoc/org/parboiled/BaseParser.html#ANY | Matches any single character except "EOI":http://www.decodified.com/parboiled/javadoc/org/parboiled/support/Chars.html#EOI |
-| "NOTHING":http://www.decodified.com/parboiled/javadoc/org/parboiled/BaseParser.html#NOTHING | Matches nothing, fails always |
+| "NOTHING":http://www.decodified.com/parboiled/javadoc/org/parboiled/BaseParser.html#NOTHING | Matches nothing, always fails |
 | "EMPTY":http://www.decodified.com/parboiled/javadoc/org/parboiled/BaseParser.html#EMPTY | Matches nothing, always succeeds |
 | "EOI":http://www.decodified.com/parboiled/javadoc/org/parboiled/BaseParser.html#EOI | Matches the special "EOI":http://www.decodified.com/parboiled/javadoc/org/parboiled/support/Chars.html#EOI character |
 | "Ch":http://www.decodified.com/parboiled/javadoc/org/parboiled/BaseParser.html#Ch(char) (char) | Explicitly creates a rule matching one single character |

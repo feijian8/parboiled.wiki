@@ -6,7 +6,27 @@ There are a number of options for debugging a parboiled parser under development
 
 h3. The TracingParseRunner
 
-A good first start for finding out "what's happening" is to use the "TracingParseRunner":http://www.decodified.com/parboiled/javadoc/org/parboiled/parserunners/TracingParseRunner.html (or the "Scala version":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/parserunners/TracingParseRunner.html) and take a look at its tracing log. You can limit the tracing to just the right part of the grammar and/or input text by specifying a filter predicate, preferably made up of the predefined predicate primitives defined in the "Filters":http://www.decodified.com/parboiled/javadoc/org/parboiled/support/Filters.html class (Java) or the "Lines":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/parserunners/Lines$.html, "Rules":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/parserunners/Rules$.html, "Matched":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/parserunners/Matched$.html and/or "Mismatched":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/parserunners/Mismatched$.html objects in Scala.
+A good first start for finding out "what's happening" is to use the "TracingParseRunner":http://www.decodified.com/parboiled/javadoc/org/parboiled/parserunners/TracingParseRunner.html (or its "Scala version":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/parserunners/TracingParseRunner.html) and take a look at its tracing log. You can limit the tracing to just the right part of the grammar and/or input text by specifying a filter predicate, preferably made up of the predefined predicate primitives defined in the "Filters":http://www.decodified.com/parboiled/javadoc/org/parboiled/support/Filters.html class (Java) or the "Lines":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/parserunners/Lines$.html, "Rules":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/parserunners/Rules$.html, "Matched":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/parserunners/Matched$.html and/or "Mismatched":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/parserunners/Mismatched$.html objects in Scala.
+
+Java Example:
+
+bc. import static org.parboiled.common.Predicates.*;
+import static org.parboiled.support.Filters.*;
+...
+CalculatorParser1 parser = Parboiled.createParser(CalculatorParser1.class);
+TracingParseRunner<Integer> runner = new TracingParseRunner<Integer>(parser.InputLine(),
+    and(rules(parser.Number(), parser.Parens()), not(rulesBelow(parser.Digits())))
+);
+ParsingResult<Integer> result = runner.run("2*(4+5");
+System.out.println(runner.getLog());
+
+Scala Example:
+
+bc. ...
+val runner = TracingParseRunner(parser.InputLine).filter(
+  Lines(10 until 20) && Rules.below(parser.Factor) && !Rules.below(parser.Digits)
+)
+...
 
 h3. The Parse Tree
 

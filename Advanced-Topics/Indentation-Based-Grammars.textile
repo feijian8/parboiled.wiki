@@ -1,7 +1,7 @@
-Sometimes a DSL provides for block scoping by indentation levels (something also know as the "off-side rule":http://en.wikipedia.org/wiki/Off-side_rule). Languages exhibiting this behavior are, for example, "Python":http://en.wikipedia.org/wiki/Python_%28programming_language%29 or "YAML":http://en.wikipedia.org/wiki/YAML. These languages are classic examples of the "non-context free" kind and generally require some custom logic input preprocessing in order to simplify parser grammar design. Traditionally this job is left to the "lexer":http://en.wikipedia.org/wiki/Lexical_analysis but since PEGs (and therefore _parboiled__) are lexer-less another solution is needed.
+Sometimes a DSL provides for block scoping by indentation levels (something also know as the "off-side rule":http://en.wikipedia.org/wiki/Off-side_rule). Languages exhibiting this behavior are, for example, "Python":http://en.wikipedia.org/wiki/Python_%28programming_language%29 or "YAML":http://en.wikipedia.org/wiki/YAML. These languages are classic examples of the "non-context free" kind and generally require some custom logic input preprocessing in order to simplify parser grammar design. Traditionally this job is left to the "lexer":http://en.wikipedia.org/wiki/Lexical_analysis but since PEGs (and therefore _parboiled_) are lexer-less another solution is needed.
 It would of course be possible to provide for an input preprocessor that is completely separate from _parboileds_ parsing engine. However, this level of indirection would greatly complicate error reporting, since users still expect to receive error messages for their *original* input text and not some intermediate representation.
 
-Starting with release 0.9.9 _parboiled_ provides for a dedicated "InputBuffer":http://www.decodified.com/parboiled/javadoc/org/parboiled/buffers/InputBuffer.html implementation that takes care of the required indentation preprocessing while maintaining full original input transparency for error messages and recovery. You can use it by passing a newly created "IndendDedentInputBuffer":http://www.decodified.com/parboiled/javadoc/org/parboiled/buffers/IndentDedentInputBuffer.html instance to the ParseRunner of your choice (Java) or call the "transformIndents" method on the (probably implicitly) created "Input":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/Input.html instance.
+Starting with release 0.9.9 _parboiled_ provides for a dedicated "InputBuffer":http://www.decodified.com/parboiled/javadoc/org/parboiled/buffers/InputBuffer.html implementation that takes care of the required indentation preprocessing while maintaining full original input transparency for error messages and recovery. You can use it by passing a newly created "IndendDedentInputBuffer":http://www.decodified.com/parboiled/javadoc/org/parboiled/buffers/IndentDedentInputBuffer.html instance to the ParseRunner of your choice (Java) or call the "transformIndents" method on the (probably implicitly) created "Input":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/Input.html instance (Scala).
 
 Java Example:
 
@@ -13,9 +13,9 @@ bc. ReportingParseRunner(rule).run("... input ...".transformIndents(2))
 
 Upon creation the "IndendDedentInputBuffer":http://www.decodified.com/parboiled/javadoc/org/parboiled/buffers/IndentDedentInputBuffer.html collapses all line indentations, i.e. space and tab characters at the beginning of a line, replacing them with special "INDENT":http://www.decodified.com/parboiled/javadoc/org/parboiled/support/Chars.html#INDENT or "DEDENT":http://www.decodified.com/parboiled/javadoc/org/parboiled/support/Chars.html#DEDENT characters where required. All other characters in the input are left untouched, including the "newline" sequences at the end of the lines. Specifically the InputBuffer collapses indentations into
 
-* nothing, if the line has the same indentation level as the previous line
-* one INDENT, if the line has a greater indentation level than previous line
-* one or more DEDENTs, if the line has a lower indentation level than the previous line
+* *nothing*, if the line has the same indentation level as the previous line
+* *one INDENT*, if the line has a greater indentation level than previous line
+* *one or more DEDENTs*, if the line has a lower indentation level than the previous line
 
 Here is an example of how the IndentDedentBuffer transforms indented input text:
 
