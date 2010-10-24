@@ -9,9 +9,10 @@ h2. Latest Blog Posts
 → "parboiled for Scala":http://www.decodified.com/parboiled_/2010/08/16/parboiled-for-scala.html
 → "parboiled 0.9.8 released":http://www.decodified.com/parboiled_/2010/08/12/parboiled-0.9.8-released.html
 
-h2. Support, Feedback, General Discussion
 
-Please use the _parboiled_ mailing list and forum at "users.parboiled.org":http://users.parboiled.org !
+h2. Downloads
+
+Please see the "parboiled Downloads page":http://github.com/sirthias/parboiled/downloads.
 
 
 h2. Documentation
@@ -59,3 +60,8 @@ h2. Documentation
 * "Javadoc API documentation":http://www.decodified.com/parboiled/javadoc/
 * "Scaladoc API documentation":http://www.decodified.com/parboiled/scaladoc/
 * "Change Log":http://github.com/sirthias/parboiled/blob/master/CHANGELOG
+* [[Patch Policy]]
+
+h2. Support, Feedback, General Discussion
+
+Please use the _parboiled_ mailing list and forum at "users.parboiled.org":http://users.parboiled.org !
