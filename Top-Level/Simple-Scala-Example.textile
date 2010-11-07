@@ -25,8 +25,8 @@ The class defines the parser rules (yet without any actions), which can be used 
 
 bc. (1) val input = "1+2"
 (2) val parser = new SimpleCalculator().withParseTreeBuilding()
-(3) val result = ReportingParseRunner.run(parser.Expression, input)
-(4) val parseTreePrintOut = ParseTreeUtils.printNodeTree(result)
+(3) val result = ReportingParseRunner(parser.Expression).run(input)
+(4) val parseTreePrintOut = org.parboiled.support.ParseTreeUtils.printNodeTree(result)
 (5) println(parseTreePrintOut)
 
 Line 3 uses the "ReportingParseRunner":http://www.decodified.com/parboiled/scaladoc/org/parboiled/scala/ReportingParseRunner$.html to perform an actual parsing run and create a "ParsingResult":http://www.decodified.com/parboiled/scaladoc/org/parboiled/support/ParsingResult.html object. Apart from the information whether the input was successfully matched the ParsingResult object contains the root of the parse tree for the expression (if parse tree building is enabled), the result value (which is null in this parser without actions) and a list of parse errors.
