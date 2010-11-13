@@ -22,6 +22,7 @@ h2. Documentation
 * [[Simple Java Example]]
 * [[Simple Scala Example]]
 * [[RegEx vs. parboiled vs. Parser Generators]]
+* [[Projects using parboiled]]
 * Concepts
 ** [[The Big Picture]]
 ** [[The Rule Tree]]
