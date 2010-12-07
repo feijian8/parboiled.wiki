@@ -8,7 +8,7 @@ Number ←     [0-9]+
 A _parboiled_ parser definition, complete and in ready-to-compile Java code would look like this:
 
 bc.. @BuildParseTree 
-class CalculatorParser extends CalculatorParser<Object> {
+class CalculatorParser extends BaseParser<Object> {
 
     Rule Expression() {
         return Sequence(
