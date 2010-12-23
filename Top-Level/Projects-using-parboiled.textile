@@ -2,6 +2,7 @@ Projects reportedly using parboiled:
 * "PegDown":http://github.com/sirthias/pegdown, a pure-Java Markdown processor
 * "Project Lombok":http://projectlombok.org/, very spicy additions to the Java programming language
 * "Leonardo":http://leonardosketch.org/, a vector drawing tool for the 21st century
+* "FantomIDE":http://fantomide.colar.net/, a Netbeans-based Standalone IDE and plugin for the Fantom language
 * "Komma":http://semanticweb.org/wiki/KOMMA, a framework for building Semantic Web applications
 * "JLESS":https://github.com/jryans/jless, a Java implementation of the LESS CSS framework
 * "Jtacl":https://listes.cru.fr/wiki/jtacl/, a tool to test access-lists and firewall rules in network equipments
