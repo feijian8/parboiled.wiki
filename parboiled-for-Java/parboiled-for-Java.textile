@@ -1,8 +1,6 @@
-_parboiled for Java_ contains all of _parboileds_ library elements except for all Scala classes. It is distributed as a single JAR named "parboiled4j-{version}.jar".
-
 These are the steps required for using _parboiled for Java_:
 
-# Download the latest "parboiled4j-{version}.jar" and put it into your classpath
+# Follow the instructions on the [[Installation]] page and put all required artifacts into your classpath
 # Decide on the type _V_ you would like your parser value stack to be parameterized with and create a custom parser class deriving from "BaseParser<V>":http://www.decodified.com/parboiled/javadoc/org/parboiled/BaseParser.html
 # Add one or more rule methods with return type "Rule":http://www.decodified.com/parboiled/javadoc/org/parboiled/Rule.html.
 # Create an instance of your parser with a call to "Parboiled.createParser":http://www.decodified.com/parboiled/javadoc/org/parboiled/Parboiled.html#createParser(java.lang.Class,%20java.lang.Object...)
