@@ -1,4 +1,4 @@
-This example lives in the package "org.parboiled.examples.java":http://github.com/sirthias/parboiled/tree/master/src/examples/java/org/parboiled/examples/java/ and showcases a full-blown Java 1.6 parser.
+This example lives in the package "org.parboiled.examples.java":http://github.com/sirthias/parboiled/tree/develop/examples-java/src/main/java/org/parboiled/examples/java/ and showcases a full-blown Java 1.6 parser.
 
 See the [[Java Examples]] page for instructions on how to easily run this example on your machine.
 

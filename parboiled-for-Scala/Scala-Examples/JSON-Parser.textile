@@ -1,10 +1,10 @@
-The JSON Parser example lives in the "org.parboiled.examples.json":http://github.com/sirthias/parboiled/tree/master/src/examples/scala/org/parboiled/examples/json/ package and shows a complete JSON Parser built with _parboiled for Scala_.
+The JSON Parser example lives in the "org.parboiled.examples.json":http://github.com/sirthias/parboiled/tree/develop/examples-scala/src/main/scala/org/parboiled/examples/json/ package and shows a complete JSON Parser built with _parboiled for Scala_.
 It builds an AST representation of the parsed JSON source and exercises many of _parboileds_ features. As such it is a very good starting point for your own _parboiled for Scala_ project.
 
 The three contained Scala classes contain the following parser versions:
 
 |_<. Class  |_<. Parser |
-| "JsonParser0":http://github.com/sirthias/parboiled/blob/master/src/examples/scala/org/parboiled/examples/json/JsonParser0.scala | Basic recognizer grammar without any actions |
-| "JsonParser1":http://github.com/sirthias/parboiled/blob/master/src/examples/scala/org/parboiled/examples/json/JsonParser1.scala | Full JSON parser with actions building an AST |
-| "JsonParser2":http://github.com/sirthias/parboiled/blob/master/src/examples/scala/org/parboiled/examples/json/JsonParser2.scala | Same as JsonParser1 but with most types being made explicit (rather than inferred), worth a look if JsonParser1 is unclear |
+| "JsonParser0":http://github.com/sirthias/parboiled/blob/develop/examples-scala/src/main/scala/org/parboiled/examples/json/JsonParser0.scala | Basic recognizer grammar without any actions |
+| "JsonParser1":http://github.com/sirthias/parboiled/blob/develop/examples-scala/src/main/scala/org/parboiled/examples/json/JsonParser1.scala | Full JSON parser with actions building an AST |
+| "JsonParser2":http://github.com/sirthias/parboiled/blob/develop/examples-scala/src/main/scala/org/parboiled/examples/json/JsonParser2.scala | Same as JsonParser1 but with most types being made explicit (rather than inferred), worth a look if JsonParser1 is unclear |
 

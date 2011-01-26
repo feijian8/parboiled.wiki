@@ -1,4 +1,4 @@
-This example lives in the package "org.parboiled.examples.abc":http://github.com/sirthias/parboiled/tree/master/src/examples/java/org/parboiled/examples/abc/ and is a very simple demo of the classic non-context free language example
+This example lives in the package "org.parboiled.examples.abc":http://github.com/sirthias/parboiled/tree/develop/examples-java/src/main/java/org/parboiled/examples/abc/ and is a very simple demo of the classic non-context free language example
 
 { a^n b^n c^n : n >= 1 }:
 
