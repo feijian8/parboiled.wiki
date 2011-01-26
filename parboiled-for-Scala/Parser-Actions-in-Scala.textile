@@ -32,7 +32,7 @@ h3. The push, test and run methods
 
 The action operators discussed in the previous section all allow your actions to "link into" the current parsing process by taking either the matched input text or produced value stack elements as parameters. Sometimes, however, your actions do not need any input since their position in the rule structure is all the context they need. In these cases you can use the "push", "test" and "run" methods provided by the "Parser":http://www.decodified.com/parboiled/api/scala/org/parboiled/scala/Parser.html trait to achieve the same results as the "...>", "...?" and "...%" operators (respectively) discussed in the previous section.
 
-The action rules created by these methods can be chained into the rule structure like any other rule. As an example here is one basic rule from the "JsonParser1":http://github.com/sirthias/parboiled/blob/master/src/examples/scala/org/parboiled/examples/json/JsonParser1.scala example:
+The action rules created by these methods can be chained into the rule structure like any other rule. As an example here is one basic rule from the "JsonParser1":http://github.com/sirthias/parboiled/blob/develop/examples-scala/src/main/scala/org/parboiled/examples/json/JsonParser1.scala example:
 
 bc. def JsonTrue = rule { "true " ~ push(True) }
 

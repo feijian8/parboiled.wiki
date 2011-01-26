@@ -60,9 +60,10 @@ h2. Documentation
 ** [[Grammar and Parser Debugging]]
 ** [[Thread Safety]]
 * [[Building parboiled]]
-* "Javadoc API documentation":http://www.decodified.com/parboiled/javadoc/
-* "Scaladoc API documentation":http://www.decodified.com/parboiled/scaladoc/
-* "Change Log":http://github.com/sirthias/parboiled/blob/master/CHANGELOG
+* "parboiled-core Javadoc API documentation":http://www.decodified.com/parboiled/api/core/
+* "parboiled-java Javadoc API documentation":http://www.decodified.com/parboiled/api/java/
+* "parboiled-scala Scaladoc API documentation":http://www.decodified.com/parboiled/api/scala/
+* "Change Log":http://github.com/sirthias/parboiled/blob/develop/CHANGELOG
 * [[Patch Policy]]
 
 h2. Support, Feedback, General Discussion
