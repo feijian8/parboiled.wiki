@@ -1,4 +1,4 @@
-The Markdown processor "pegdown":http://github.com/sirthias/pegdown is implemented around a "_parboiled_ parser for the Markdown syntax":http://github.com/sirthias/pegdown/blob/master/src/org/pegdown/Parser.java (plus certain extensions) and serves as a good example for a complete application realized with _parboiled_.
+The Markdown processor "pegdown":http://github.com/sirthias/pegdown is implemented around a "_parboiled_ parser for the Markdown syntax":http://github.com/sirthias/pegdown/blob/master/src/main/java/org/pegdown/Parser.java (plus certain extensions) and serves as a good example for a complete application realized with _parboiled_.
 
 _pegdowns_ Markdown parser builds an abstract syntax tree representing the structure of the underlying Markdown document that is subsequently written out to HTML.
 

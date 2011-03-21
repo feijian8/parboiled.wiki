@@ -6,6 +6,7 @@ _parboiled_ is released under the "Apache License 2.0":http://en.wikipedia.org/w
 
 h2. Latest Blog Posts
 
+→ "parboiled 0.11.0 released":http://www.decodified.com/parboiled_/2011/03/21/parboiled-0.11.0-released.html
 → "parboiled 0.10.0 released":http://www.decodified.com/parboiled_/2011/01/13/parboiled-0.10.0-released.html
 → "parboiled 0.9.9 released":http://www.decodified.com/parboiled_/2010/10/05/parboiled-0.9.9-released.html
 → "parboiled for Scala":http://www.decodified.com/parboiled_/2010/08/16/parboiled-for-scala.html

@@ -31,9 +31,8 @@ During the rule execution phase _parboiled_ can optionally construct a _parse tr
 
 h3. The ParseRunner
 
-The "ParseRunner":http://www.decodified.com/parboiled/api/core/org/parboiled/parserunners/ParseRunner.html is responsible for "supervising" a parsing run and optionally apply additional logic, most importantly the handling of illegal input characters (according to the grammar), aka parse errors. When you perform a parsing run with _parboiled_ you can choose from these 6 predefined ParseRunners:
+The "ParseRunner":http://www.decodified.com/parboiled/api/core/org/parboiled/parserunners/ParseRunner.html is responsible for "supervising" a parsing run and optionally apply additional logic, most importantly the handling of illegal input characters (according to the grammar), aka parse errors. When you perform a parsing run with _parboiled_ you can choose from these 5 predefined ParseRunners:
 * "BasicParseRunner":http://www.decodified.com/parboiled/api/core/org/parboiled/parserunners/BasicParseRunner.html, the fastest and most basic ParseRunner, performs no error handling
-* "RecordingParseRunner":http://www.decodified.com/parboiled/api/core/org/parboiled/parserunners/RecordingParseRunner.html, records the input location of the first parse error
 * "ReportingParseRunner":http://www.decodified.com/parboiled/api/core/org/parboiled/parserunners/ReportingParseRunner.html, creates a proper "InvalidInputError":http://www.decodified.com/parboiled/api/core/org/parboiled/errors/InvalidInputError.html object for the first parse error in the input
 * "RecoveringParseRunner":http://www.decodified.com/parboiled/api/core/org/parboiled/parserunners/RecoveringParseRunner.html, the most complex ParseRunner, reports all parse errors in the input and tries to intelligently recover from them (see [[Parse Error Handling]])
 * "TracingParseRunner":http://www.decodified.com/parboiled/api/core/org/parboiled/parserunners/TracingParseRunner.html, selectively prints tracing statements for each rule that matched and/or mismatched (see [[Grammar and Parser Debugging]])
