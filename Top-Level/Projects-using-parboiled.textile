@@ -1,6 +1,6 @@
 Projects reportedly using parboiled:
 * "PegDown":http://github.com/sirthias/pegdown, a pure-Java Markdown processor
-* "Spray":http://spray.cc, a Scala framework for building RESTful web services
+* "spray":http://spray.cc, a Scala framework for building RESTful web services
 * "Project Lombok":http://projectlombok.org/, very spicy additions to the Java programming language
 * "Leonardo":http://leonardosketch.org/, a vector drawing tool for the 21st century
 * "FantomIDE":http://fantomide.colar.net/, a Netbeans-based Standalone IDE and plugin for the Fantom language
