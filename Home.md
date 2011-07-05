@@ -5,7 +5,7 @@ _parboiled_ is released under the [Apache License 2.0](http://en.wikipedia.org/w
 
 The latest released version is **1.0.1**.
 
-## Latest Blog Posts
+### Latest Blog Posts
 
 → [parboiled 0.11.0 released](http://www.decodified.com/parboiled_/2011/03/21/parboiled-0.11.0-released.html)  
 → [parboiled 0.10.0 released](http://www.decodified.com/parboiled_/2011/01/13/parboiled-0.10.0-released.html)  
@@ -13,11 +13,11 @@ The latest released version is **1.0.1**.
 → [parboiled for Scala](http://www.decodified.com/parboiled_/2010/08/16/parboiled-for-scala.html)  
 
 
-## Downloads
+### Downloads
 
 Please see the [parboiled Downloads page](http://github.com/sirthias/parboiled/downloads).
 
 
-## Support, Feedback, General Discussion
+### Support, Feedback, General Discussion
 
 Please use the _parboiled_ mailing list and forum at [users.parboiled.org](http://users.parboiled.org) !
