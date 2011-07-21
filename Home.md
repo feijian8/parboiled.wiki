@@ -15,7 +15,7 @@ The latest released version is **1.0.1**.
 
 ### Downloads
 
-Please see the [parboiled Downloads page](http://github.com/sirthias/parboiled/downloads).
+_parboiled_ is available from [maven central](http://search.maven.org/#search%7Cga%7C1%7Cparboiled) and [scala-tools.org](http://scala-tools.org). Alternatively you can get the artifacts from the [Downloads page](http://github.com/sirthias/parboiled/downloads).
 
 
 ### Support, Feedback, General Discussion
