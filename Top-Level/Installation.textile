@@ -15,5 +15,5 @@ For _parboiled for Scala_ you need nothing but:
 * @parboiled-core-<version>.jar@
 * @parboiled-scala-<version>.jar@
 
-If you use Maven, Ivy, Apache Buildr, SBT or Gradle you probably want to have your build tool download the parboiled artifacts from the scala-tools maven repository at "http://scala-tools.org/repo-releases/":http://scala-tools.org/repo-releases/. Current snapshot builds are available from "http://scala-tools.org/repo-snapshots/":http://scala-tools.org/repo-snapshots/.
+If you use Maven, Ivy, Apache Buildr, SBT or Gradle you probably want to have your build tool download the parboiled artifacts either from **the Maven central repository** or the scala-tools maven repository at "http://scala-tools.org/repo-releases/":http://scala-tools.org/repo-releases/. Current snapshot builds are available from "http://scala-tools.org/repo-snapshots/":http://scala-tools.org/repo-snapshots/.
 
