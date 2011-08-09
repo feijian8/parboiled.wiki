@@ -6,7 +6,7 @@ bq. Expression ← Term (('+' / '-') Term)*
 Term ← Factor (('*' / '/') Factor)*
 Factor ← Number / Parens
 Number ← Digit+
-Parents ← '(' expression ')'
+Parens ← '(' expression ')'
 Digit ← [0-9]
 
 The "SimpleCalculator1":http://github.com/sirthias/parboiled/blob/develop/examples-scala/src/main/scala/org/parboiled/examples/calculators/SimpleCalculator1.scala examples adds parser actions that perform the actual calculations directly on the parsers value stack, without first creating an AST for the expression.
