@@ -17,10 +17,10 @@ h3. The Action Operators
 _parboiled for Scala_ defines 9 different action operators. All of these link an action function into the grammars rule structure but differ in the type and semantics of their action function arguments. The following table gives an overview:
 
 |_. |_\5. Action Argument(s) |
-|_. Action Result&nbsp;&nbsp;&nbsp; |_. &nbsp;&nbsp;&nbsp;String&nbsp;&nbsp;&nbsp; |_. &nbsp;&nbsp;Value Object pop&nbsp;&nbsp;&nbsp; |_. &nbsp;&nbsp;Value Object peek |_. Char |_. IndexRange |
-| Value Object | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;~> | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;~~> | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#126;&#126;&#126;> | &nbsp;~:> | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;~>> |
-| Boolean | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;~? | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;~~? | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#126;&#126;&#126;? |
-| Unit | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;~% | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;~~% | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#126;&#126;&#126;% |
+|_. Action Result&nbsp;&nbsp;&nbsp; |_. String |_. Value Object pop |_. Value Object peek |_. Char |_. IndexRange |
+| Value Object | ~> | ~~> | &#126;&#126;&#126;> | ~:> | ~>> |
+| Boolean | ~? | ~~? | &#126;&#126;&#126;? |
+| Unit | ~% | ~~% | &#126;&#126;&#126;% |
 
 The operators beginning with a single '~' character are the way in which parser actions commonly receive matched input text. Their parameter is a function of type (String ⇒ ...). The operator internally creates a new action rule that, when run, passes the input text matched by the immediately preceding peer rule as an argument to the given function.
 The operators beginning with either "~~" or "&#126;&#126;&#126;" take one or more value objects as arguments. They differ in whether their argument objects are popped off the stack or merely looked up without removal (peeked).
