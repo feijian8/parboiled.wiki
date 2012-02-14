@@ -6,7 +6,7 @@ A "PEG":http://en.wikipedia.org/wiki/Parsing_expression_grammar consists of an a
 | Zero-or-more | _a_ * | zeroOrMore(a) |
 | One-or-more | _a_ + | oneOrMore(a) |
 | Optional | _a_ ? | optional(a) |
-| And-predicate | & _a_ | &a |
+| And-predicate | & _a_ | &(a) |
 | Not-predicate | ! _a_ | !a |
 
 As you can see the PEG primitives are directly mapped to _parboiled_ counterparts, which makes transcribing existing PEG grammars very easy. The _parboiled_ primitives are methods defined in the various "Rule":http://www.decodified.com/parboiled/api/scala/org/parboiled/scala/rules/Rule.html derivatives as well as the "Parser":http://www.decodified.com/parboiled/api/scala/org/parboiled/scala/Parser.html trait.
