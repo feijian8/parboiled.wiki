@@ -3,7 +3,7 @@
 _parboiled_ is a mixed Java/Scala library providing for lightweight and easy-to-use, yet powerful and elegant parsing of arbitrary input text based on [Parsing expression grammars](http://en.wikipedia.org/wiki/Parsing_expression_grammar) (PEGs). PEGs are an alternative to [context free grammars](http://en.wikipedia.org/wiki/Context-free_grammar) (CFGs) for formally specifying syntax, they make a good replacement for regular expressions and generally have quite a few advantages over the "traditional" way of building parsers via CFGs.
 _parboiled_ is released under the [Apache License 2.0](http://en.wikipedia.org/wiki/Apache_license).
 
-The latest released version is **1.1.0** as is available from <http://repo.spray.cc>.
+The latest released version is **1.1.0**.
 
 ### Latest Blog Posts
 
@@ -15,7 +15,7 @@ The latest released version is **1.1.0** as is available from <http://repo.spray
 
 ### Downloads
 
-_parboiled_ is available from [maven central](http://search.maven.org/#search%7Cga%7C1%7Cparboiled) and [scala-tools.org](http://scala-tools.org). Alternatively you can get the artifacts from the [Downloads page](http://github.com/sirthias/parboiled/downloads).
+_parboiled_ is available from <http://repo.spray.cc>. Alternatively you can get the artifacts from the [Downloads page](http://github.com/sirthias/parboiled/downloads).
 
 
 ### Support, Feedback, General Discussion
