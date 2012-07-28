@@ -15,7 +15,8 @@ The latest released version is **1.1.0**.
 
 ### Downloads
 
-_parboiled_ is available from <http://repo.spray.cc>. Alternatively you can get the artifacts from the [Downloads page](http://github.com/sirthias/parboiled/downloads).
+_parboiled_ is available from <http://repo.spray.cc>.  
+Alternatively you can get the artifacts from the [Downloads page](http://github.com/sirthias/parboiled/downloads).
 
 
 ### Support, Feedback, General Discussion
