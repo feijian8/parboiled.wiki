@@ -29,10 +29,12 @@ For maven the respective snippet would look like this:
 ## parboiled-scala
 
 _parboiled for Scala_ only depends on `parboiled-core`.
-So if you use SBT 0.12.0 you can pull it in with:
+For SBT the respective snippets look like this:
+
+Scala 2.9.2 or (Scala 2.10.x and SBT 0.12.x):
 
     libraryDependencies += "org.parboiled" %% "parboiled-scala" % "1.1.1"
 
-For SBT 0.11.x the whole thing would have to look like this:
+Scala 2.10.x and SBT 0.11.x:
 
-    libraryDependencies += "org.parboiled" % "parboiled-scala_2.9.2" % "1.1.1"
+    libraryDependencies += "org.parboiled" % "parboiled-scala_2.10" % "1.1.1"
