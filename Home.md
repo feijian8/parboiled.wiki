@@ -15,7 +15,7 @@ The latest released version is **1.1.3**.
 
 ### Downloads
 
-_parboiled_ is available from <http://repo.spray.cc>.  
+_parboiled_ artifacts are available from maven central.  
 Alternatively you can get the artifacts from the [Downloads page](http://github.com/sirthias/parboiled/downloads).
 
 
