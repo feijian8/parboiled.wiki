@@ -46,5 +46,5 @@
 * [parboiled-core Javadoc API](http://www.decodified.com/parboiled/api/core/)
 * [parboiled-java Javadoc API](http://www.decodified.com/parboiled/api/java/)
 * [parboiled-scala Scaladoc API](http://www.decodified.com/parboiled/api/scala/)
-* [Change Log](http://github.com/sirthias/parboiled/blob/develop/CHANGELOG)
+* [Change Log](https://github.com/sirthias/parboiled/blob/master/CHANGELOG)
 * [[Patch Policy]]
