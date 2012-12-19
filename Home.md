@@ -16,7 +16,7 @@ The latest released version is **1.1.4**.
 ### Downloads
 
 _parboiled_ artifacts are available from maven central.  
-Alternatively you can get the artifacts from the [Downloads page](http://github.com/sirthias/parboiled/downloads).
+Alternatively you can get the artifacts from [Maven Central](http://repo1.maven.org/maven2/org/parboiled/).
 
 
 ### Support, Feedback, General Discussion
