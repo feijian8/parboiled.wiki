@@ -33,8 +33,8 @@ For SBT the respective snippets look like this:
 
 Scala 2.9.2 or (Scala 2.10.x and SBT 0.12.x):
 
-    libraryDependencies += "org.parboiled" %% "parboiled-scala" % "1.1.3"
+    libraryDependencies += "org.parboiled" %% "parboiled-scala" % "1.1.5"
 
 Scala 2.10.x and SBT 0.11.x:
 
-    libraryDependencies += "org.parboiled" % "parboiled-scala_2.10" % "1.1.3"
+    libraryDependencies += "org.parboiled" % "parboiled-scala_2.10" % "1.1.5"
